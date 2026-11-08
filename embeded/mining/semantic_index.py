@@ -87,6 +87,14 @@ class SemanticIndex:
         order = order[np.argsort(-sims[order])]
         return [(int(self.ids[j]), float(sims[j])) for j in order if int(j) != i][:k]
 
+    def topk_candidates(self, frag_idx: int, candidates: list[int], k: int) -> list[tuple[int, float]]:
+        """Rank every eligible candidate, with ascending fragment-ID tie breaks."""
+        ids = np.asarray(sorted(set(int(c) for c in candidates) - {frag_idx}), dtype=int)
+        rows = np.asarray([self.pos[int(c)] for c in ids], dtype=int)
+        sims = self.emb[rows] @ self.emb[self.pos[frag_idx]]
+        order = np.lexsort((ids, -sims))[:k]
+        return [(int(ids[j]), float(sims[j])) for j in order]
+
 
 def main(argv=None):
     """Encode the train-minus-test corpus and cache it. GPU here; run in Colab."""

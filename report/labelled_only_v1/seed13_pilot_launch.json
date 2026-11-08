@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-08",
+  "status": "pilot_launched_first_run_starting",
+  "colab_session": "embeded-labelled-seed13",
+  "launch": {
+    "pid": 1140,
+    "root": "/content/embeded_labelled_seed13",
+    "log": "/content/embeded_labelled_seed13/seed13_campaign.log",
+    "runtime": {
+      "torch": "2.14.1+cu130",
+      "transformers": "4.46.3",
+      "gpu": "Tesla T4",
+      "cuda_tensor_probe": 1
+    },
+    "source_bundle_sha256": "bca8ff7bc3474c3d67036f6fdb88090b5f40a3db8877d01bd6bdeaacf19db77e",
+    "runs": [
+      "L-random seed 13",
+      "L-BM25 seed 13",
+      "L-semantic seed 13"
+    ]
+  },
+  "status_snapshot": {
+    "experiment": "labelled-only-v1",
+    "status": "running",
+    "completed": [],
+    "planned": [
+      {
+        "slot": "C1",
+        "public_name": "L-random",
+        "seed": 13
+      },
+      {
+        "slot": "C2",
+        "public_name": "L-BM25",
+        "seed": 13
+      },
+      {
+        "slot": "C3",
+        "public_name": "L-semantic",
+        "seed": 13
+      }
+    ],
+    "owner_decision_sha256": "e02e90ade1296720510abb775465197845e72a7cbaf6eca2147671a7ff84b285",
+    "started_utc": "2026-11-08T05:49:47Z",
+    "updated_utc": "2026-11-08T05:49:58Z",
+    "current": {
+      "slot": "C1",
+      "public_name": "L-random",
+      "seed": 13
+    }
+  },
+  "seed_scope": [
+    13
+  ],
+  "n_planned_runs": 3,
+  "focused_tests": {
+    "local": 12,
+    "colab": 12
+  },
+  "historical_hardness_gate": "FAIL retained; owner-approved seed-13-only ablation",
+  "all_mining_inputs_unchanged": true,
+  "results_complete": false,
+  "remote_persistence": "Colab VM storage only until results are downloaded; do not terminate before retrieval."
+}

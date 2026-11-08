@@ -1,0 +1,24 @@
+{
+  "experiment": "labelled-only-v1",
+  "approved": true,
+  "date": "2026-11-08",
+  "decision": "Extend the unchanged labelled-only pilot to seeds 14 and 15 despite the previously disclosed hardness-gate failure. Preserve seed 13 and the failed gate.",
+  "authorization": "Direct user request: continue for seeds 14 and 15; also make a status console as done earlier.",
+  "allowed_runs": [
+    {"slot": "C1", "seed": 14},
+    {"slot": "C2", "seed": 14},
+    {"slot": "C3", "seed": 14},
+    {"slot": "C1", "seed": 15},
+    {"slot": "C2", "seed": 15},
+    {"slot": "C3", "seed": 15}
+  ],
+  "hardness_gate_sha256": "c67c7d4e80624df9dfce7fb354df38df124f47e8379d7b3f2f71c6b11189f56c",
+  "mining_freeze_sha256": "0868f1a970562b02384fc7237713f876c34fa9de4f8ddc0fd53e15b626e6a8fb",
+  "limits": [
+    "Only the six specified runs; no retraining seed 13",
+    "Unchanged frozen mining lists, base model, training recipe and validation-only threshold selection",
+    "No reinterpretation of the hardness gate as passed",
+    "No historical-results overwrite or external publication",
+    "Separate run root and campaign status; legacy gate loader filename retained only inside the extension root"
+  ]
+}

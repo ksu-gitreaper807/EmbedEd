@@ -1,0 +1,37 @@
+{
+  "condition": "C1",
+  "seed": 14,
+  "version": "labelled-only-v1",
+  "fingerprint": "6632e82d67b2ae2b",
+  "smoke": false,
+  "model": "/content/embeded_labelled_seed13/base_assets/base + C1 seed 14 (step 4000)",
+  "threshold_policy": "max_f1_on_valid",
+  "threshold": 0.7564702033996582,
+  "valid": {
+    "precision": 0.9448,
+    "recall": 0.8764,
+    "f1": 0.9093,
+    "n": 415416
+  },
+  "valid_map_at_r": 0.8912,
+  "test_f1": 0.8891,
+  "test_precision": 0.9138,
+  "test_recall": 0.8656,
+  "test_map_at_r": 0.8807,
+  "test": {
+    "precision": 0.9138,
+    "recall": 0.8656,
+    "f1": 0.8891,
+    "tp": 49186,
+    "fp": 4638,
+    "fn": 7634,
+    "n": 415416
+  },
+  "n_fragments_encoded": 1685,
+  "n_pairs": {
+    "valid": 415416,
+    "test": 415416
+  },
+  "encode_seconds": 15.0,
+  "evaluated_utc": "2026-11-08T08:43:55Z"
+}

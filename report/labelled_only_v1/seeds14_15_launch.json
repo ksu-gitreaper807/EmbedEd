@@ -1,0 +1,40 @@
+{
+  "pid": 34211,
+  "root": "/content/embeded_labelled_seed13/embeded/artifacts/labelled_only_v1_seeds14_15",
+  "log": "/content/embeded_labelled_seed13/seeds14_15_campaign.log",
+  "runtime": {
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "cuda_tensor_probe": 1.0
+  },
+  "started_utc": "2026-11-08T08:04:36Z",
+  "owner_decision_sha256": "ce6f00d5a6c607036d404efcc21ce34fabf80cf968c0e3fd5176fcf913691d02",
+  "mining_freeze_sha256": "0868f1a970562b02384fc7237713f876c34fa9de4f8ddc0fd53e15b626e6a8fb",
+  "seed13_evidence_sha256": "1e8e605b2f4da72091135b9e58461d493b2eb7d419e5caa5b778be809b85465f",
+  "planned": [
+    {
+      "slot": "C1",
+      "seed": 14
+    },
+    {
+      "slot": "C2",
+      "seed": 14
+    },
+    {
+      "slot": "C3",
+      "seed": 14
+    },
+    {
+      "slot": "C1",
+      "seed": 15
+    },
+    {
+      "slot": "C2",
+      "seed": 15
+    },
+    {
+      "slot": "C3",
+      "seed": 15
+    }
+  ]
+}

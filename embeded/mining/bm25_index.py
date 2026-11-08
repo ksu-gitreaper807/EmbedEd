@@ -33,3 +33,16 @@ class BM25Index:
         scores = self._bm.get_scores(self._corpus[doc_idx])
         order = sorted(range(len(scores)), key=lambda i: -scores[i])
         return [(i, float(scores[i])) for i in order[: k + 5] if i != doc_idx][:k]
+
+    def topk_candidates(self, doc_idx: int, candidates: Sequence[int], k: int) -> list[tuple[int, float]]:
+        """Rank a complete explicit candidate pool; ties use ascending fragment ID.
+
+        The BM25 corpus/statistics and tokenisation are unchanged. This avoids
+        global top-k overfetch starving a labelled-only candidate intersection.
+        """
+        ids = sorted(set(int(i) for i in candidates) - {doc_idx})
+        if any(i < 0 or i >= len(self._corpus) for i in ids):
+            raise ValueError("Candidate outside BM25 corpus")
+        scores = self._bm.get_batch_scores(self._corpus[doc_idx], ids)
+        ranked = sorted(zip(ids, scores), key=lambda row: (-row[1], row[0]))
+        return [(i, float(score)) for i, score in ranked[:k]]

@@ -1,5 +1,35 @@
 # PROGRESS.md — what has been done, measured, inferred and decided
 
+## Current progress — 8 November 2026
+
+The Phase 0/1 log below is historical; current resumption context is in
+`HANDOFF.md` and `report/labelled_only_v1/README.md`.
+
+Completed: 30-pair human–AI calibration (29/30 agreement; kappa 0.786),
+explicit-negative coverage for all 1,600 original anchors, frozen labelled-only
+mining, and three seed-13 training/evaluation runs. Original study outputs remain
+unchanged. The failed hardness gate (d=0.247 < 0.50) is preserved with explicit
+hash-bound owner exceptions, not changed to a pass.
+
+| Labelled-only condition | Seed 13 test F1 | Seed 14 status at snapshot | Seed 15 |
+|---|---:|---|---|
+| L-random | 0.9017 | Complete: test F1 0.8891 | Queued |
+| L-BM25 | 0.8868 | Training: 2,750/4,000 steps | Queued |
+| L-semantic | 0.8916 | Queued | Queued |
+
+Snapshot: **8 November 2026, 14:41:07 IST (09:11:07 UTC)**, verified through
+Colab CLI. Campaign running on Tesla T4, parent process alive. Each model uses
+validation-only threshold selection and immediate test evaluation. The console
+refreshes every 30 seconds; repository numbers are point-in-time snapshots.
+
+Seed-13 evidence (metrics, original decisions and checkpoint hash inventory) is
+saved in `report/labelled_only_v1/seed13_completed_evidence.zip`. Checkpoint weights
+remain on Colab. Retrieve all outputs before releasing the VM. Next: complete the
+six new runs and calculate the separate three-seed summary. Neither label-noise
+causality nor unseen-functionality gains are established by this experiment.
+
+---
+
 Running log for the Phase 0 / Phase 1 work. **Facts (measured numbers) and inferences
 (our reading of them) are kept in separate sections on purpose.** Numbers are copied from
 `report/measurements.md` and the Colab outputs of 2026-09-26; the report file is the source

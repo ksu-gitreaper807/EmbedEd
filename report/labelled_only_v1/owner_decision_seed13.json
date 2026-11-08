@@ -1,0 +1,35 @@
+{
+  "experiment": "labelled-only-v1",
+  "approved": true,
+  "date": "2026-11-08",
+  "decision": "Proceed with three seed-13 labelled-negative pilot runs despite the disclosed hardness gate failure. Do not reinterpret the gate as passed.",
+  "authorization": "Direct user request in this chat: lets first start with 3 seeds; seed 13 labelled-random; seed 13 labelled-BM25; seed 13 labelled-semantic. Interpreted as three conditions at one seed, not three different seeds.",
+  "allowed_runs": [
+    {
+      "slot": "C1",
+      "seed": 13
+    },
+    {
+      "slot": "C2",
+      "seed": 13
+    },
+    {
+      "slot": "C3",
+      "seed": 13
+    }
+  ],
+  "public_conditions": {
+    "C1": "L-random",
+    "C2": "L-BM25",
+    "C3": "L-semantic"
+  },
+  "hardness_gate_sha256": "c67c7d4e80624df9dfce7fb354df38df124f47e8379d7b3f2f71c6b11189f56c",
+  "mining_freeze_sha256": "0868f1a970562b02384fc7237713f876c34fa9de4f8ddc0fd53e15b626e6a8fb",
+  "limits": [
+    "No seeds 14 or 15 in this pilot",
+    "No threshold, mining-list or hyperparameter changes",
+    "No claim that explicit labels guarantee clean negatives",
+    "No revision to the original measured gate failure",
+    "No publication or historical-results overwrite"
+  ]
+}

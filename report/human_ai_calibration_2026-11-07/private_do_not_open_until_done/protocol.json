@@ -1,0 +1,41 @@
+{
+  "protocol": "HUMAN-AI-CALIBRATION-2026-11-07",
+  "status": "human_labels_pending",
+  "purpose": "Human\u2013AI calibration on a subset of previously audited mined negatives",
+  "sampling_seed": 20261107,
+  "n": 30,
+  "per_condition": {
+    "C2": 6,
+    "C3": 6,
+    "C4": 6,
+    "C5": 6,
+    "C6": 6
+  },
+  "source": "Pinned HF snapshot e3144bea7732c20ab2803782282282be4fede7b4",
+  "sample_unit": "6 pairs per prior condition sheet, no duplicate unordered text pair",
+  "not_population_prevalence_sample": true,
+  "ai_limitations": "One study-aware AI reviewer, condition/source labels hidden during pair review. Earlier study context is known, so not fully blind or independent of previous model family. No source judgment file read during preparation. Code comments are untrusted source content.",
+  "human_protocol": "One human labels before viewing AI or historical labels; record exposure",
+  "analysis": [
+    "Three-category agreement and Cohen kappa, unsure retained as a category",
+    "Secondary binary agreement among pairs neither reviewer marks unsure, denominator reported",
+    "Pairwise disagreements for later adjudication, original labels retained",
+    "No population contamination claim from this small stratified calibration"
+  ],
+  "input_sha256": {
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/audit/audit_pairs.md": "52e88311ba89c6a5694d90f1802df0f688098220164a2af018ca61e435949583",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/audit/audit_key.csv": "ad89f014ea286c7da025f2dfbb2df933d32f4e5084d2ef444c4d4a8861dd5b60",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/audit_c4/audit_pairs.md": "f50d252c366cbb787be5c1a127f45abf71e81cb89cfa8cae682c05f88eaa2bd8",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/audit_c4/audit_key.csv": "337e77897d8ddca430f9ca5b0db6ea8446ec846f69098e6a1d4a34f1c151c0f8",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/audit_c5/audit_pairs.md": "92faa9dd43e0daaff97cf23fb6c81b3d4725deb83e3c2d625a8470334d326dfa",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/audit_c5/audit_key.csv": "fae909233e5e7e0be424b18efdee0f091bbf9e1728805e87e4f1d5b58afcb512",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/audit_c6/audit_pairs.md": "54686d09a186975af086aa239eb633ec9dcf5a98e8dcd45419b1c51491365a2b",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/audit_c6/audit_key.csv": "b9b5c1b205ed599830b0a17e207be566897b5058e287cd750a063c675b874e1d"
+  },
+  "human_sha256": {
+    "README.md": "efa15e771ce38c843972b3157d2fa387496c05d0d967c6f7f25e3bc4c993d7b7",
+    "labels.csv": "1d57ddf0d3b0b8cdef46404ca0059fec83b83966bc145dedf7f7b75e4618050f",
+    "pairs.md": "eb01d0ed3fd00669534b7f6bc1099600fc253e87a03f86c876b6d726bccff3df"
+  },
+  "key_sha256": "597089ceaf33f720137c014f917d26ade034a4cbd244ddae3a3ce77a211afb71"
+}

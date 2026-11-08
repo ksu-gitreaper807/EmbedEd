@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-08",
+  "status": "mining_verified_training_awaits_owner_decision",
+  "experiment": "labelled-only-v1",
+  "n_anchors": 1600,
+  "triples_per_condition": 32000,
+  "total_triplets": 96000,
+  "padding": 0,
+  "input_revision": "e3144bea7732c20ab2803782282282be4fede7b4",
+  "freeze_sha256": "0868f1a970562b02384fc7237713f876c34fa9de4f8ddc0fd53e15b626e6a8fb",
+  "hardness_gate_sha256": "c67c7d4e80624df9dfce7fb354df38df124f47e8379d7b3f2f71c6b11189f56c",
+  "hardness_gate": {
+    "ok": false,
+    "msgs": [
+      "standardised gap d(C1→C2) = 0.247 < 0.5 (absolute gap +0.0061) — C2 is not visibly harder than C1 on the scale of this embedding space",
+      "note: the anchor-resampled 95% CI for d reaches 0.320, below 0.5 — the point estimate passes but the gap is not separated from the threshold at this sample size"
+    ],
+    "d": 0.247,
+    "gap": 0.00606,
+    "ci": [
+      0.32,
+      0.504
+    ],
+    "legacy_ok": false,
+    "legacy_msgs": [
+      "C1→C2 gap +0.0061 < margin 0.02 (mining produced equally easy negatives)"
+    ]
+  },
+  "training_runs_started": 0,
+  "training_runs_completed": 0,
+  "tests": {
+    "command": ".venv/bin/python -m pytest -q embeded/tests",
+    "passed": 248,
+    "warnings": 14,
+    "warning_kind": "Matplotlib/Pyparsing deprecations",
+    "seconds": 71.7
+  },
+  "colab": {
+    "session": "embeded-labelled-v1",
+    "gpu_confirmed": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "training_started": false,
+    "terminated": true,
+    "post_cleanup_sessions": "No active sessions found on server"
+  },
+  "source_sha256": {
+    "embeded/labelled_only.py": "c36bbed957203ab77aca4781823664cd0d0a528ae77bbcc86e18b9eb1c370b1a",
+    "embeded/mining/bm25_index.py": "b528bd1d06bbbf83f5f9bd76dc1bb42e9c5dd718dd506253cb99ee4b04360685",
+    "embeded/mining/semantic_index.py": "113b22729c3e7fcfd6dacfe2e901d970d2fdae110ef3c71bca6a373353de9d2a",
+    "embeded/tests/test_labelled_only.py": "2ba5c77994f9a0e5d36ec031ee563882b3ae006bbfec625e785d0992aefc6131",
+    "scripts/run_labelled_campaign.py": "a141baa454f0e8774322f693403cb46b3934b1e7917881755e98752922f9219c"
+  },
+  "bundle_sha256": "76c6ddb65e56354455236c15d937f2238e70cb2a4976821868ecdc12a505272d",
+  "changes": "Historical data and results untouched; only new extension files and new restricted-candidate methods added."
+}

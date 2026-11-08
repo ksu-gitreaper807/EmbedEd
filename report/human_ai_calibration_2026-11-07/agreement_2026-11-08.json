@@ -1,0 +1,226 @@
+{
+  "status": "human_ai_comparison_complete",
+  "recorded_date": "2026-11-08",
+  "human_reviewers": 1,
+  "ai_reviewers": 1,
+  "human_prior_ai_exposure": false,
+  "independence_evidence": "User explicitly confirmed in this chat that human labeling was completed before viewing AI answers. This is participant attestation, not independently observed.",
+  "three_category": {
+    "n": 30,
+    "agree_n": 29,
+    "agreement": 0.9666666666666667,
+    "cohen_kappa": 0.7857142857142858,
+    "kappa_note": null
+  },
+  "binary_neither_unsure": {
+    "n": 29,
+    "agree_n": 29,
+    "agreement": 1,
+    "cohen_kappa": 1,
+    "kappa_note": null
+  },
+  "human_counts": {
+    "not_clone": 28,
+    "clone": 2
+  },
+  "ai_counts": {
+    "not_clone": 27,
+    "clone": 2,
+    "unsure": 1
+  },
+  "confusion_rows_human_columns_ai": {
+    "clone": {
+      "clone": 2,
+      "not_clone": 0,
+      "unsure": 0
+    },
+    "not_clone": {
+      "clone": 0,
+      "not_clone": 27,
+      "unsure": 1
+    },
+    "unsure": {
+      "clone": 0,
+      "not_clone": 0,
+      "unsure": 0
+    }
+  },
+  "source_human_csv": "human/labels.csv",
+  "human_sha256": "cb2b285b7d912c95c5a0ac411bc4adef7c163292fcff818db94bd0f5634630e6",
+  "ai_freeze_sha256": "26e7879845c4e62d2c714df695ed9170ae54bd1a8a16bd7842581facb3861722",
+  "header_handling": "Human pair_id matched to AI id in memory; original CSV unchanged.",
+  "disagreements": [
+    {
+      "id": "H14387f1c-23",
+      "human": {
+        "pair_id": "H14387f1c-23",
+        "label": "not_clone",
+        "note": "A: move/copy file into tracked temp dir list. B: copy Android asset to path."
+      },
+      "ai": {
+        "id": "H14387f1c-23",
+        "label": "unsure",
+        "note": "A registers a file in managed temporary storage, first attempting a rename and falling back to an unspecified IOUtils.copy overload. B copies an Android asset into a target filesystem path. They both materialize file data, but A adds relocation/ownership semantics and its fallback implementation is missing; equivalence depends on the functional granularity and missing helper context.",
+        "reviewer_type": "ai"
+      }
+    }
+  ],
+  "human_responses": [
+    {
+      "pair_id": "H14387f1c-01",
+      "label": "not_clone",
+      "note": "A: index doc terms + copy file into collection from chooser event. B: download URL to local file."
+    },
+    {
+      "pair_id": "H14387f1c-02",
+      "label": "not_clone",
+      "note": "A: MD5-based random GUID builder. B: HTTP POST + JSON parse of mosque list."
+    },
+    {
+      "pair_id": "H14387f1c-03",
+      "label": "not_clone",
+      "note": "A: write input stream to nested path. B: init temp dir, copy torrent file, zero-fill state file. Only stream/file copy shared."
+    },
+    {
+      "pair_id": "H14387f1c-04",
+      "label": "not_clone",
+      "note": "A: JUnit XML write/read roundtrip test. B: fetch URL, save XML response to file with logging."
+    },
+    {
+      "pair_id": "H14387f1c-05",
+      "label": "not_clone",
+      "note": "A: ctor copies stream into byte[] and registers update. B: read file, placeholder replace, rewrite file. Shared read-to-BAOS loop only."
+    },
+    {
+      "pair_id": "H14387f1c-06",
+      "label": "not_clone",
+      "note": "A: text grid file to binary format. B: WordNet index to gzip non-compound word list."
+    },
+    {
+      "pair_id": "H14387f1c-07",
+      "label": "not_clone",
+      "note": "A: transactional SQL update with row-count rollback. B: read classpath resource to string, track max cols."
+    },
+    {
+      "pair_id": "H14387f1c-08",
+      "label": "not_clone",
+      "note": "A: build Synth jar with XML + images. B: JAI PNG encode and upload to S3-like store."
+    },
+    {
+      "pair_id": "H14387f1c-09",
+      "label": "not_clone",
+      "note": "A: GET session key, parse params, cache nick. B: generic POST with Basic auth returning body. Both HTTP, different main op."
+    },
+    {
+      "pair_id": "H14387f1c-10",
+      "label": "not_clone",
+      "note": "A: SHA-1 hex digest of string. B: multithreaded DB insert deadlock test."
+    },
+    {
+      "pair_id": "H14387f1c-11",
+      "label": "not_clone",
+      "note": "A: main prints MD5 hex of fixed password. B: collect face images into archive file with progress."
+    },
+    {
+      "pair_id": "H14387f1c-12",
+      "label": "not_clone",
+      "note": "A: encoder unit test expecting IllegalStateException. B: compress image via external kdu process."
+    },
+    {
+      "pair_id": "H14387f1c-13",
+      "label": "not_clone",
+      "note": "A: StorageString unit test. B: image URL handler unit test."
+    },
+    {
+      "pair_id": "H14387f1c-14",
+      "label": "not_clone",
+      "note": "A: copy dependent files/dirs map. B: load matching MANIFEST.MF from classpath."
+    },
+    {
+      "pair_id": "H14387f1c-15",
+      "label": "not_clone",
+      "note": "Same class, shared setup, but different tests: A expects IllegalStateException after write then transfer; B checks successful transfer, completion, output string. Different asserted behaviour."
+    },
+    {
+      "pair_id": "H14387f1c-16",
+      "label": "not_clone",
+      "note": "A: compute file checksum via CheckedInputStream. B: download URL to file."
+    },
+    {
+      "pair_id": "H14387f1c-17",
+      "label": "not_clone",
+      "note": "A: stream DB blob to OutputStream. B: delete portlet name row with commit/rollback."
+    },
+    {
+      "pair_id": "H14387f1c-18",
+      "label": "not_clone",
+      "note": "A: local NIO file copy. B: Android HTTP POST to move remote files."
+    },
+    {
+      "pair_id": "H14387f1c-19",
+      "label": "clone",
+      "note": "Same Commons-IO doCopyFile: dir check, stream copy, length verify, optional mtime. Only close vs closeQuietly differs (minor error-handling difference)."
+    },
+    {
+      "pair_id": "H14387f1c-20",
+      "label": "not_clone",
+      "note": "A: quoted-printable roundtrip test helper. B: disabled test cutting PDF page to file."
+    },
+    {
+      "pair_id": "H14387f1c-21",
+      "label": "not_clone",
+      "note": "A: fetch game image to file. B: authenticated token GET returning body as string. Shared HTTP read only."
+    },
+    {
+      "pair_id": "H14387f1c-22",
+      "label": "not_clone",
+      "note": "A: fetch URL text into string. B: load InputMethodDescriptor service classes via classloader. Shared line-read loop only."
+    },
+    {
+      "pair_id": "H14387f1c-23",
+      "label": "not_clone",
+      "note": "A: move/copy file into tracked temp dir list. B: copy Android asset to path."
+    },
+    {
+      "pair_id": "H14387f1c-24",
+      "label": "not_clone",
+      "note": "A: random code from FNV hash of seed+UUID, base64. B: deterministic MD5 password hex. Different purpose, algorithm, output."
+    },
+    {
+      "pair_id": "H14387f1c-25",
+      "label": "not_clone",
+      "note": "A: MD5 password change into DTO. B: HTTP PUT save node data. Shared hashing absent in B."
+    },
+    {
+      "pair_id": "H14387f1c-26",
+      "label": "not_clone",
+      "note": "A: bzip2 compress with locks, progress, delete source. B: plain NIO copy. Scope and op differ."
+    },
+    {
+      "pair_id": "H14387f1c-27",
+      "label": "not_clone",
+      "note": "A: encoder unit test. B: HTTP request execute override converting long GET to POST."
+    },
+    {
+      "pair_id": "H14387f1c-28",
+      "label": "not_clone",
+      "note": "A: copy file via temp and rename. B: remote URI fetch, format detect, convert to local temp file. Copy loop is small subroutine."
+    },
+    {
+      "pair_id": "H14387f1c-29",
+      "label": "not_clone",
+      "note": "A: servlet proxying content by type. B: build HTTP connection with conditional GET, auth, error state."
+    },
+    {
+      "pair_id": "H14387f1c-30",
+      "label": "clone",
+      "note": "Both copy source file to dest and preserve lastModified. Differences: B creates parent dirs, deletes partial file on error, uses NIO; A prints message. Auxiliary only."
+    }
+  ],
+  "limitations": [
+    "Small stratified calibration subset of prior audit sheets, not a population contamination estimate.",
+    "One human versus one study-aware AI, not four-human inter-rater reliability.",
+    "Human and AI agreement does not prove functional equivalence or make either reviewer ground truth.",
+    "AI labels and human judgments retained unchanged; no consensus adjudication performed."
+  ]
+}

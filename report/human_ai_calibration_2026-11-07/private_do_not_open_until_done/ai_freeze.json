@@ -1,0 +1,14 @@
+{
+  "status": "ai_labels_frozen_human_pending",
+  "frozen_utc": "2026-11-07T08:57:45.191274+00:00",
+  "reviewer_type": "ai",
+  "n": 30,
+  "historical_labels_read_before_freeze": false,
+  "sha256": {
+    "private_do_not_open_until_done/ai_labels.csv": "993fc3935aa8d5ac4432fc94ba289fc5c635f77d4d32417c987a69a0773f1c53",
+    "private_do_not_open_until_done/sample_key.csv": "597089ceaf33f720137c014f917d26ade034a4cbd244ddae3a3ce77a211afb71",
+    "private_do_not_open_until_done/protocol.json": "3d685f08e2c12545d46d40c986286d3c3c083eab028f975e2b56ea8b7a084913",
+    "human/pairs.md": "eb01d0ed3fd00669534b7f6bc1099600fc253e87a03f86c876b6d726bccff3df",
+    "human/README.md": "efa15e771ce38c843972b3157d2fa387496c05d0d967c6f7f25e3bc4c993d7b7"
+  }
+}

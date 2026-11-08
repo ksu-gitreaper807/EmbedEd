@@ -1,0 +1,181 @@
+{
+  "training_rows": 901028,
+  "row_labels": {
+    "0": 450166,
+    "1": 450862
+  },
+  "train_fragments": 6527,
+  "test_fragments": 860,
+  "negative_candidate_corpus": 6451,
+  "self_negative_fragments": [
+    1108,
+    173,
+    992
+  ],
+  "same_1600_anchor_positive_mapping_all_conditions": true,
+  "original_1600": {
+    "anchors": 1600,
+    "at_least_20": 1600,
+    "below_20": 0,
+    "zero": 0,
+    "minimum": 68,
+    "median": 101,
+    "maximum": 3612,
+    "p10": 84
+  },
+  "all_production_oriented_anchors": {
+    "anchors": 4235,
+    "at_least_20": 4235,
+    "below_20": 0,
+    "zero": 0,
+    "minimum": 58,
+    "median": 108,
+    "maximum": 3612,
+    "p10": 86
+  },
+  "all_positive_endpoint_anchors": {
+    "anchors": 6527,
+    "at_least_20": 6527,
+    "below_20": 0,
+    "zero": 0,
+    "minimum": 58,
+    "median": 120,
+    "maximum": 3612,
+    "p10": 90
+  },
+  "all_training_fragments": {
+    "anchors": 6527,
+    "at_least_20": 6527,
+    "below_20": 0,
+    "zero": 0,
+    "minimum": 58,
+    "median": 120,
+    "maximum": 3612,
+    "p10": 90
+  },
+  "input_sha256": {
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/pairs_train.tsv": "a42a2637bb3dd89677584b32b1e3459c61d95d0658e19c0c95263aeeecf1105e",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/pairs_test.tsv": "d8176397f7c54636bafb2e6bbcc66dca1418b764a4f14aa0bbfd9c7f433ed353",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/triples_C1.jsonl": "c03e4f2884aeabc6dbd5af833f8708c2c5bf6322f92c11a07517c50267ee0a06",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/triples_C2.jsonl": "2808d153017b13965ce5af032c15b5a6960746ec281a7bff292c3e0b824a5367",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/triples_C3.jsonl": "eb65c51b04535db231f1b8bae65e7b9283e399ac0aeb847ac804ae83a7e377e7",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/triples_C4.jsonl": "408e5df05b46e73269dab4b011aeba92e45bfb9aca6cc002d9e9390056acf293",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/triples_C5.jsonl": "a3f6357a07b1e6c9f943dec60ec5d381e763010b3005cc92a289e2d5a9c426f5",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/triples_C6.jsonl": "b8ca6d122a261a4e0c65f3a1b4a9189e0a4ef89cb0d20bc2da08fc1fa9e4d5b1"
+  },
+  "contradictory_unordered_training_pairs": 23,
+  "contradictory_self_pairs": 0,
+  "contradictory_pair_ids": [
+    [
+      37,
+      491
+    ],
+    [
+      37,
+      1160
+    ],
+    [
+      366,
+      985
+    ],
+    [
+      366,
+      1975
+    ],
+    [
+      366,
+      2280
+    ],
+    [
+      366,
+      5506
+    ],
+    [
+      366,
+      5794
+    ],
+    [
+      769,
+      1975
+    ],
+    [
+      801,
+      2235
+    ],
+    [
+      826,
+      1647
+    ],
+    [
+      1160,
+      1647
+    ],
+    [
+      1160,
+      1975
+    ],
+    [
+      1160,
+      5506
+    ],
+    [
+      1160,
+      5794
+    ],
+    [
+      1647,
+      6019
+    ],
+    [
+      1893,
+      5794
+    ],
+    [
+      1975,
+      3138
+    ],
+    [
+      1975,
+      7181
+    ],
+    [
+      1975,
+      7300
+    ],
+    [
+      1975,
+      7911
+    ],
+    [
+      5506,
+      7448
+    ],
+    [
+      5506,
+      8058
+    ],
+    [
+      5794,
+      6307
+    ]
+  ],
+  "self_pair_rows_by_label": {
+    "0": 8,
+    "1": 1144
+  },
+  "original_positive_pairs_with_both_labels": 0,
+  "original_positive_self_pairs": 0,
+  "snapshot_manifest_checks": "all 8 inputs passed",
+  "method": {
+    "training_labels_only": true,
+    "labels_symmetric": true,
+    "unique_canonical_fragment_partners": true,
+    "k": 20,
+    "negative_candidates": "Explicit training label 0, excluding self, any direct training label-1 partner, and candidate fragments appearing in test pairs. Test labels are not used.",
+    "anchor_scope": "Original shared 1,600 anchor-positive mappings from C1–C6, also checked against reconstructed seed-13 shuffled positive stream.",
+    "limitations": "Explicit labels are not proof of semantic correctness; no transitive closure inferred. Existing train/test anchor overlap is unchanged; candidate-only exclusion is the original protocol."
+  },
+  "status": "coverage_pass_no_new_mining_or_training",
+  "checked_date": "2026-11-08",
+  "input_revision": "e3144bea7732c20ab2803782282282be4fede7b4"
+}

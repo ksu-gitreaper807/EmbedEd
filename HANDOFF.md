@@ -1,9 +1,49 @@
 # EmbedEd — current handoff
 
-Updated 26 October 2026. This replaces the older downloaded handoff as the
+Updated 8 November 2026. See the current extension below before the historical
+26 October handoff. This replaces the older downloaded handoff as the
 current-state guide; that version is preserved under
 artifacts/phase4_exports/2026-10-23/pre_finalization/HANDOFF.md.
 Do not run destructive commands from historical handoffs.
+
+## Current extension — 8 November 2026
+
+The owner explicitly authorized a separate labelled-negative experiment after
+the original study closed. The historical "no new training" scope below still
+protects the original C0–C6 results; it does not prohibit this newly authorized
+extension. No original results, paper tables or release receipts were replaced.
+
+- Human–AI calibration: one human vs one study-aware AI, 30 pairs, 29 matches
+  (96.7%), three-category Cohen's kappa 0.786. Human independence is based on
+  participant attestation. See `report/human_ai_calibration_2026-11-07/`.
+- Labelled-negative coverage: all original 1,600 anchors have at least 20
+  eligible training-label-0 partners (minimum 68). See
+  `report/labelled_negative_feasibility_2026-11-08/`.
+- Isolated experiment: L-random / L-BM25 / L-semantic, same 1,600 positives,
+  20 negatives per anchor, 32,000 triplets, frozen mining and historical recipe.
+  Explicit label 0 is not a guarantee of semantic correctness.
+- Hardness gate remains **failed**, d=0.247 vs required 0.50. Hash-bound owner
+  decisions authorize the pilot despite failure; do not relabel the gate passed.
+- Seed 13 finished: test F1 **0.9017 / 0.8868 / 0.8916**, respectively.
+  Its downloaded evidence ZIP includes metrics and checkpoint hashes, not weights.
+- Live snapshot **2026-11-08 09:11:07 UTC (14:41:07 IST)**: L-random seed 14
+  complete, test F1 **0.8891**; L-BM25 seed 14 training at **2,750/4,000**;
+  remaining four runs queued. This is a dated snapshot, not a live status claim.
+- Colab session `embeded-labelled-seed13`, Tesla T4. Extension runs live under
+  `/content/embeded_labelled_seed13/embeded/artifacts/labelled_only_v1_seeds14_15`.
+  Original seed-13 root and campaign status remain untouched. Seeds 14 then 15
+  each run random, BM25, semantic, evaluating immediately after each training run.
+- See `report/labelled_only_v1/README.md` for decisions, evidence, launch
+  receipts and the six-run live-console command. Closing the console does not
+  stop training. Results/checkpoints remain on Colab until explicitly retrieved;
+  do not terminate the VM before retrieval. No HF publication authorized.
+
+Next: finish and retrieve the six runs, verify saved outputs, then summarize
+seeds 13–15 as mean and sample SD separately from the historical study. One
+seed's ranking is not proof of significance; changes in pool composition/hardness
+and existing train/test fragment overlap prevent a contamination-only causal claim.
+
+## Historical handoff — 26 October 2026
 
 ## Goal and boundaries
 
