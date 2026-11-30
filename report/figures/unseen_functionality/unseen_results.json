@@ -1,0 +1,439 @@
+{
+  "count_source": "eval_metrics.json test counts",
+  "layout": [
+    [
+      "TP",
+      "FN"
+    ],
+    [
+      "FP",
+      "TN"
+    ]
+  ],
+  "note": "Saved JSON matches published F1. Float32 NPZ replay differs slightly for C3 seeds 14/15.",
+  "conditions": {
+    "C0": {
+      "name": "Untuned reference",
+      "runs": [
+        {
+          "source": "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/sprime_transfer_C0_13/eval_metrics.json",
+          "seed": 13,
+          "matrix": [
+            [
+              294,
+              6
+            ],
+            [
+              254,
+              46
+            ]
+          ],
+          "f1": 0.6934,
+          "threshold": 0.909306
+        }
+      ],
+      "matrix": [
+        [
+          294.0,
+          6.0
+        ],
+        [
+          254.0,
+          46.0
+        ]
+      ],
+      "mean_f1": 0.6934,
+      "sd_f1": null
+    },
+    "C1": {
+      "name": "Random",
+      "runs": [
+        {
+          "source": "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/sprime_C1_13/eval_metrics.json",
+          "seed": 13,
+          "matrix": [
+            [
+              227,
+              73
+            ],
+            [
+              111,
+              189
+            ]
+          ],
+          "f1": 0.7116,
+          "threshold": 0.70896
+        },
+        {
+          "source": "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/sprime_C1_14/eval_metrics.json",
+          "seed": 14,
+          "matrix": [
+            [
+              230,
+              70
+            ],
+            [
+              102,
+              198
+            ]
+          ],
+          "f1": 0.7278,
+          "threshold": 0.694959
+        },
+        {
+          "source": "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/sprime_C1_15/eval_metrics.json",
+          "seed": 15,
+          "matrix": [
+            [
+              202,
+              98
+            ],
+            [
+              101,
+              199
+            ]
+          ],
+          "f1": 0.67,
+          "threshold": 0.687442
+        }
+      ],
+      "matrix": [
+        [
+          219.66666666666666,
+          80.33333333333333
+        ],
+        [
+          104.66666666666667,
+          195.33333333333334
+        ]
+      ],
+      "mean_f1": 0.7031333333333333,
+      "sd_f1": 0.029815655842750335
+    },
+    "C2": {
+      "name": "BM25",
+      "runs": [
+        {
+          "source": "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/sprime_C2_13/eval_metrics.json",
+          "seed": 13,
+          "matrix": [
+            [
+              300,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          "f1": 0.6667,
+          "threshold": 0.156251
+        },
+        {
+          "source": "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/sprime_C2_14/eval_metrics.json",
+          "seed": 14,
+          "matrix": [
+            [
+              300,
+              0
+            ],
+            [
+              296,
+              4
+            ]
+          ],
+          "f1": 0.6696,
+          "threshold": 0.21261
+        },
+        {
+          "source": "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/sprime_C2_15/eval_metrics.json",
+          "seed": 15,
+          "matrix": [
+            [
+              296,
+              4
+            ],
+            [
+              293,
+              7
+            ]
+          ],
+          "f1": 0.6659,
+          "threshold": 0.341993
+        }
+      ],
+      "matrix": [
+        [
+          298.6666666666667,
+          1.3333333333333333
+        ],
+        [
+          296.3333333333333,
+          3.6666666666666665
+        ]
+      ],
+      "mean_f1": 0.6674000000000001,
+      "sd_f1": 0.0019467922333931524
+    },
+    "C3": {
+      "name": "Semantic",
+      "runs": [
+        {
+          "source": "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/sprime_C3_13/eval_metrics.json",
+          "seed": 13,
+          "matrix": [
+            [
+              283,
+              17
+            ],
+            [
+              285,
+              15
+            ]
+          ],
+          "f1": 0.6521,
+          "threshold": 0.999781
+        },
+        {
+          "source": "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/sprime_C3_14/eval_metrics.json",
+          "seed": 14,
+          "matrix": [
+            [
+              241,
+              59
+            ],
+            [
+              119,
+              181
+            ]
+          ],
+          "f1": 0.7303,
+          "threshold": 0.999911
+        },
+        {
+          "source": "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/sprime_C3_15/eval_metrics.json",
+          "seed": 15,
+          "matrix": [
+            [
+              270,
+              30
+            ],
+            [
+              165,
+              135
+            ]
+          ],
+          "f1": 0.7347,
+          "threshold": 0.999915
+        }
+      ],
+      "matrix": [
+        [
+          264.6666666666667,
+          35.333333333333336
+        ],
+        [
+          189.66666666666666,
+          110.33333333333333
+        ]
+      ],
+      "mean_f1": 0.7057000000000001,
+      "sd_f1": 0.04647106626708708
+    },
+    "C4": {
+      "name": "BM25 + bouncer",
+      "runs": [
+        {
+          "source": "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/sprime_C4_13/eval_metrics.json",
+          "seed": 13,
+          "matrix": [
+            [
+              290,
+              10
+            ],
+            [
+              275,
+              25
+            ]
+          ],
+          "f1": 0.6705,
+          "threshold": 0.328214
+        },
+        {
+          "source": "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/sprime_C4_14/eval_metrics.json",
+          "seed": 14,
+          "matrix": [
+            [
+              300,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          "f1": 0.6667,
+          "threshold": 0.169896
+        },
+        {
+          "source": "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/sprime_C4_15/eval_metrics.json",
+          "seed": 15,
+          "matrix": [
+            [
+              296,
+              4
+            ],
+            [
+              289,
+              11
+            ]
+          ],
+          "f1": 0.6689,
+          "threshold": 0.264217
+        }
+      ],
+      "matrix": [
+        [
+          295.3333333333333,
+          4.666666666666667
+        ],
+        [
+          288.0,
+          12.0
+        ]
+      ],
+      "mean_f1": 0.6687,
+      "sd_f1": 0.0019078784028339082
+    },
+    "C5": {
+      "name": "Random + bouncer",
+      "runs": [
+        {
+          "source": "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/sprime_C5_13/eval_metrics.json",
+          "seed": 13,
+          "matrix": [
+            [
+              238,
+              62
+            ],
+            [
+              122,
+              178
+            ]
+          ],
+          "f1": 0.7212,
+          "threshold": 0.626987
+        },
+        {
+          "source": "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/sprime_C5_14/eval_metrics.json",
+          "seed": 14,
+          "matrix": [
+            [
+              259,
+              41
+            ],
+            [
+              136,
+              164
+            ]
+          ],
+          "f1": 0.7453,
+          "threshold": 0.632521
+        },
+        {
+          "source": "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/sprime_C5_15/eval_metrics.json",
+          "seed": 15,
+          "matrix": [
+            [
+              212,
+              88
+            ],
+            [
+              88,
+              212
+            ]
+          ],
+          "f1": 0.7067,
+          "threshold": 0.659179
+        }
+      ],
+      "matrix": [
+        [
+          236.33333333333334,
+          63.666666666666664
+        ],
+        [
+          115.33333333333333,
+          184.66666666666666
+        ]
+      ],
+      "mean_f1": 0.7244,
+      "sd_f1": 0.01949794861004612
+    },
+    "C6": {
+      "name": "Semantic + bouncer",
+      "runs": [
+        {
+          "source": "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/sprime_C6_13/eval_metrics.json",
+          "seed": 13,
+          "matrix": [
+            [
+              262,
+              38
+            ],
+            [
+              211,
+              89
+            ]
+          ],
+          "f1": 0.6779,
+          "threshold": 0.391237
+        },
+        {
+          "source": "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/sprime_C6_14/eval_metrics.json",
+          "seed": 14,
+          "matrix": [
+            [
+              273,
+              27
+            ],
+            [
+              196,
+              104
+            ]
+          ],
+          "f1": 0.71,
+          "threshold": 0.351219
+        },
+        {
+          "source": "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/sprime_C6_15/eval_metrics.json",
+          "seed": 15,
+          "matrix": [
+            [
+              279,
+              21
+            ],
+            [
+              252,
+              48
+            ]
+          ],
+          "f1": 0.6715,
+          "threshold": 0.356184
+        }
+      ],
+      "matrix": [
+        [
+          271.3333333333333,
+          28.666666666666668
+        ],
+        [
+          219.66666666666666,
+          80.33333333333333
+        ]
+      ],
+      "mean_f1": 0.6864666666666667,
+      "sd_f1": 0.020630155921207507
+    }
+  }
+}

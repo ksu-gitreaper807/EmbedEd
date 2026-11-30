@@ -1,0 +1,31 @@
+{
+  "device": "cuda",
+  "precision": "float16 autocast",
+  "latency_ms": 6205.3,
+  "peak_cuda_mb": 717.6,
+  "token_counts": [
+    2503,
+    2503,
+    2503,
+    2503
+  ],
+  "truncated": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "max_tokens": 512,
+  "revision": "e3144bea7732c20ab2803782282282be4fede7b4",
+  "base_revision": "2b0488a7bb0eefc7041f1bb2cad1ab26b0da269d",
+  "conditions": [
+    "C0",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+  ],
+  "scope": "Four identical checked-in-style synthetic long snippets; memory/truncation diagnostic only, not benchmark evidence. Input text not stored."
+}

@@ -4,6 +4,29 @@ Purpose: test random, BM25 and semantic negative selection when every selected
 negative has an explicit training-split label 0. This is a new experiment;
 historical C1–C6 remain unchanged.
 
+**Current recovery:** the seed-13 three-run runtime disappeared after random
+and BM25 outputs were backed up. Only semantic seed 13 is missing. The owner
+authorized a separate, single-condition recovery; see
+[SEMANTIC13_RECOVERY.md](SEMANTIC13_RECOVERY.md). Its live local state lives in
+`embeded/artifacts/labelled_semantic13_recovery_v1/supervisor_status.json`.
+Do not use the older three-run monitor as current live state.
+
+**10 November update:** all six seed-14/15 recovery runs finished and 42 local
+backup files passed SHA-256 verification. The owner subsequently authorized
+three separate seed-13 weight-recovery reruns. They launched at 01:24:55 IST
+with the same mandatory backup gate; original seed-13 metrics are not replaced.
+See [SEED13_RECOVERY.md](SEED13_RECOVERY.md) and its launch receipt. Check local
+`embeded/artifacts/labelled_seed13_recovery_v1/supervisor_status.json` for live
+seed-13 progress; the six-run recovery directory remains a completed record.
+
+**Recovery update, 8 November 2026:** the owner reports the original six-run
+extension finished, but its runtime disappeared before the remaining outputs
+were retrieved. Seed-13 metrics and L-random seed-14 metrics are retained;
+missing checkpoint weights and seed-15 results must not be inferred. The owner
+authorized fresh seed-14/15 recovery reruns with a mandatory verified local
+backup after each run. See [RECOVERY.md](RECOVERY.md) for scope, proof and
+the independent training/backup console. All snapshots below are historical.
+
 ## Seeds 14–15 extension (2026-11-08)
 
 Progress snapshot, **2026-11-08 09:11:07 UTC / 14:41:07 IST**: L-random seed 14

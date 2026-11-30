@@ -1,0 +1,32 @@
+{
+  "status": "stopped_scope_narrowed",
+  "pid": 568707,
+  "completed": [
+    "original_C0",
+    "original_C1",
+    "original_C2",
+    "original_C3",
+    "original_C4",
+    "original_C5",
+    "original_C6",
+    "labelled_C1",
+    "labelled_C2",
+    "labelled_C3",
+    "random_noise00_seed13",
+    "random_noise10_seed13",
+    "random_noise20_seed13",
+    "random_noise40_seed13",
+    "bm25_noise00_seed13",
+    "bm25_noise10_seed13"
+  ],
+  "planned": 53,
+  "started_utc": "2026-11-29T15:38:03Z",
+  "updated_utc": "2026-11-29T16:04:53Z",
+  "current": "bm25_noise20_seed13",
+  "fragments": 128,
+  "replacement": "../umap_reference_probe_seed13/index.html",
+  "stopped_utc": "2026-11-29T16:48:14Z",
+  "reason": "Owner requested only paper-relevant UMAPs; selected comparison uses completed caches",
+  "selected_gallery": "../umap_gallery/index.html",
+  "no_further_inference_required": true
+}

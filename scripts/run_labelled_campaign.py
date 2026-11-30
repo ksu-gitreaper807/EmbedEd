@@ -12,6 +12,49 @@ import sys
 import time
 import urllib.request
 
+BACKUP_CHUNK_BYTES = 32 * 1024 * 1024
+
+
+def backup_manifest(folder):
+    """Freeze completed run outputs for bounded, hash-verified local transfer."""
+    folder = Path(folder)
+    required = ('checkpoint.pt', 'metrics.json', 'eval_metrics.json', 'predictions.npz')
+    if any(not (folder / n).is_file() for n in required):
+        raise ValueError('Completed run is missing required backup outputs')
+    entries = {}
+    parts = folder / 'backup_parts'
+    for path in sorted(folder.iterdir()):
+        if not path.is_file() or path.name in ('backup_manifest.json', 'local_backup_verified.json'):
+            continue
+        row = {'bytes': path.stat().st_size, 'sha256': digest(path)}
+        if row['bytes'] > BACKUP_CHUNK_BYTES:
+            parts.mkdir(exist_ok=True)
+            chunks = []
+            with path.open('rb') as stream:
+                index = 0
+                while block := stream.read(BACKUP_CHUNK_BYTES):
+                    part = parts / f'{path.name}.{index:04d}'
+                    with part.open('xb') as output:
+                        output.write(block)
+                    chunks.append({'path': str(part.relative_to(folder)),
+                                   'bytes': len(block), 'sha256': digest(part)})
+                    index += 1
+            row['chunks'] = chunks
+        entries[path.name] = row
+    result = {'run': folder.name, 'files': entries}
+    path = folder / 'backup_manifest.json'
+    with path.open('x') as f:
+        json.dump(result, f, indent=2)
+    return path
+
+
+def backup_acknowledged(folder, manifest_sha):
+    try:
+        record = json.loads((Path(folder) / 'local_backup_verified.json').read_text())
+    except (OSError, ValueError):
+        return False
+    return record.get('manifest_sha256') == manifest_sha
+
 from demo.prepare_compare import BASE, BASE_REVISION, BASE_FILES
 from embeded.labelled_only import digest, verify, require_hardness_gate, NAMES
 
@@ -52,20 +95,25 @@ def main():
     ap.add_argument("--root", type=Path, required=True)
     ap.add_argument("--base-assets", type=Path, required=True)
     ap.add_argument("--prepare-base", action="store_true")
+    ap.add_argument("--require-local-backup", action="store_true",
+                    help="Wait after every run for a hash-bound local-backup acknowledgement")
     ap.add_argument("--seeds", type=int, choices=[13, 14, 15], nargs="+", default=[13, 14, 15])
+    ap.add_argument("--conditions", choices=list(NAMES), nargs="+", default=list(NAMES),
+                    help="Run only these isolated labelled-only slots, in canonical order")
     args = ap.parse_args()
     root = args.root.resolve()
     verify(root)
     seeds = sorted(set(args.seeds))
+    conditions = [c for c in NAMES if c in args.conditions]
     for seed in seeds:
-        for condition in NAMES:
+        for condition in conditions:
             require_hardness_gate(root, condition, seed)
     status_path = root / "campaign_status.json"
     if status_path.exists():
         raise SystemExit("Campaign status already exists; preserve it rather than silently rerun")
     status = {"experiment": "labelled-only-v1", "status": "preparing", "completed": [],
               "planned": [{"slot": c, "public_name": NAMES[c], "seed": seed}
-                          for seed in seeds for c in NAMES],
+                          for seed in seeds for c in conditions],
               "owner_decision_sha256": digest(root / "owner_decision_seed13.json")
                     if (root / "owner_decision_seed13.json").exists() else None,
               "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
@@ -89,8 +137,16 @@ def main():
                             "--condition", c, "--seed", str(seed)], check=True)
             metrics_path = root / "runs" / f"{c}_{seed}" / "eval_metrics.json"
             metrics = json.loads(metrics_path.read_text())
+            if args.require_local_backup:
+                manifest_path = backup_manifest(metrics_path.parent)
+                manifest_sha = digest(manifest_path)
+                status.update(status="awaiting_local_backup", backup_manifest_sha256=manifest_sha)
+                save()
+                while not backup_acknowledged(metrics_path.parent, manifest_sha):
+                    time.sleep(10)
             status["completed"].append({**run, "test_f1": metrics["test_f1"],
-                                        "metrics_sha256": digest(metrics_path)})
+                                        "metrics_sha256": digest(metrics_path),
+                                        "local_backup_verified": args.require_local_backup})
             save()
         status.update(status="complete", current=None)
         save()

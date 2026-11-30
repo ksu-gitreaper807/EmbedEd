@@ -1,0 +1,12 @@
+{
+  "sample_sha256": "e437371285036755a89757157376944a9c88b0254aeab3df5b4e0b127b504412",
+  "checkpoint_sha256": "2320bc7b1becc21ba162fe0ab2e5223ee76652464fd1b5bb5b524fd83bc3176e",
+  "base_revision": "2b0488a7bb0eefc7041f1bb2cad1ab26b0da269d",
+  "encoder_sha256": "f84339081fd6e7ed5231fca703d21db1d28e9f6960f7d726fc31439371ee3009",
+  "fingerprint": "b22d3db9aee0f5db",
+  "embedding_sha256": "93b7a62ac92a71eb0861772c29c1f0481497768b70202fecf2190450a1fe687c",
+  "shape": [
+    128,
+    768
+  ]
+}

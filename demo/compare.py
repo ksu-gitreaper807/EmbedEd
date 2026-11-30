@@ -211,7 +211,7 @@ def make_server(engine=None, *, port=7860):
                 if not isinstance(request,dict) or set(request)!={'pairs'}: raise ValueError('Supply pairs only.')
                 validate_pairs(request['pairs'])
             except (ValueError,UnicodeDecodeError): return self.reply(400,dict(error='Supply two non-empty code pairs, at most 20,000 characters per snippet.'))
-            if engine is None: return self.reply(503,dict(error='Weights are unavailable. Start the Phase 6 Colab notebook; no scores were generated.'))
+            if engine is None: return self.reply(503,dict(error='Weights are unavailable. Start the local server with verified --assets or run the Phase 6 Colab notebook; no scores were generated.'))
             try: return self.reply(200,engine.compare(request['pairs']))
             except BusyError: return self.reply(429,dict(error='A comparison is already running. Try again shortly.'))
             except (Exception,SystemExit): return self.reply(503,dict(error='Inference failed. No partial or placeholder predictions are shown. Check the runtime and pinned assets.'))

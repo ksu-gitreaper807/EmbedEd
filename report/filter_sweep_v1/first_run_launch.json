@@ -1,0 +1,38 @@
+{
+  "experiment": "filter-sweep-v1",
+  "pid": 127017,
+  "started_utc": "2026-11-19T09:49:11Z",
+  "updated_utc": "2026-11-19T09:52:31Z",
+  "freeze_sha256": "ed8dcf9c6b6d8b55e1be56f665df9d0fa9b311e3a2f0e5b42633888677d1a36e",
+  "bundle_sha256": "88d876277ef477d94b8b195f1f6595f4d5b860a376077104ed443ff1dfa7ff8e",
+  "session": "embeded-fs-random_j30_h00-13",
+  "current": {
+    "id": "random_j30_h00",
+    "strategy": "random",
+    "slot": "C1",
+    "cutoff": 0.3,
+    "skip": 0,
+    "seed": 13
+  },
+  "runtime": {
+    "bundle_sha256": "88d876277ef477d94b8b195f1f6595f4d5b860a376077104ed443ff1dfa7ff8e",
+    "runtime": {
+      "gpu": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "cuda_tensor_probe": 1.0
+    },
+    "tests": "...................                                                      [100%]\n19 passed in 0.71s",
+    "prepared_utc": "2026-11-19T09:50:15Z"
+  },
+  "status": "training",
+  "progress": {
+    "step": 150,
+    "total": 4000,
+    "loss": 0.0189
+  },
+  "planned_training_runs": 27,
+  "seeds": [
+    13
+  ],
+  "note": "Point-in-time launch/training evidence, not completion of the 27-run sweep."
+}

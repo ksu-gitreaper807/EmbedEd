@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EmbedEd — reference UMAP figure</title>
+  <style>
+    body { max-width:1700px; margin:32px auto; padding:0 20px; font-family:system-ui,sans-serif; color:#242b29; background:#fafaf8; }
+    h1 { font-size:28px; }
+    p { max-width:950px; line-height:1.6; }
+    img { display:block; width:100%; height:auto; background:white; }
+    .supplement { margin-top:36px; border-top:1px solid #d7dbd6; padding-top:18px; }
+  </style>
+</head>
+<body>
+  <h1>Reference UMAP — original s′ experiment</h1>
+  <p>This is the preferred figure for the paper: the original C0–C6 reference image, with its original point positions, colours, star markers and layout.</p>
+  <a href="../../Image_Graphs/umap_panels.png"><img src="../../Image_Graphs/umap_panels.png" alt="Original seven-model s-prime functionality UMAP reference"></a>
+  <p>C1–C6 here use the s′-trained seed-13 checkpoints. Stars identify the held-out functionality groups 10, 13 and 14. UMAP is an illustrative projection; it does not measure classifier F1.</p>
+  <div class="supplement">
+    <h2>Supplement: does explicit negative eligibility change the representation?</h2>
+    <p>All three strategies appear in both regimes: original benchmark mining pools (top) and labelled non-clone pools (bottom), seed 13. These six benchmark-trained models use the same reconstructed 414-snippet s′ probe. Their checkpoints differ from the historical s′ models above.</p>
+    <a href="negative_eligibility.png"><img src="negative_eligibility.png" alt="Six UMAP panels comparing original versus labelled-only Random, BM25 and Semantic models"></a>
+    <p><a href="negative_eligibility.pdf">Download the comparison PDF</a>. Independent UMAP fits are illustrative: cluster shapes alone do not establish performance, collapse or causality. Stars identify original s′ holdout groups, which are not guaranteed unseen for these models.</p>
+    <p>The full batch has been stopped. Contamination and filter-grid maps are excluded from the paper gallery; completed exploratory caches are preserved. Use the paper’s F1 curves, heatmaps and evaluation tables for those experiments.</p>
+  </div>
+  <div class="supplement">
+    <h2>Java250: representations on programming problems</h2>
+    <p>Untuned, Random, BM25 and Semantic checkpoints, with seed 13 for trained models. Every panel uses the same 128 Java250 programs: 16 per problem, four training problems and four unseen test problems. Colours identify problems; stars mark test problems. These native-dataset maps are separate from the s′ transfer probe above.</p>
+    <a href="java250.png"><img src="java250.png" alt="Completed Java250 UMAPs: untuned, Random, BM25 and Semantic"></a>
+    <p><a href="java250.pdf">Download Java250 comparison PDF</a>. All four maps are complete and verified. Maps illustrate representations; use the Java250 F1 results for performance comparisons.</p>
+  </div>
+</body>
+</html>

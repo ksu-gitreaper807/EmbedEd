@@ -1,0 +1,19 @@
+{
+  "runtime": {
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "probe": 1.0
+  },
+  "bundle_sha256": "5702d921720296dc7424cc7b0ce2ef994522e4e96f7167628bfea7cd48d4800d",
+  "probe_manifest_sha256": "7ed490990c271d34261b0a7aeace6902355c02142d48ef2e741f72638e9e59a1",
+  "pid": 4068,
+  "started_utc": "2026-11-10T04:30:31Z",
+  "backup_required": true,
+  "planned": [
+    {
+      "slot": "C3",
+      "seed": 13
+    }
+  ],
+  "purpose": "single missing semantic seed-13 weight recovery"
+}

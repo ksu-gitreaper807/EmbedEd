@@ -1,0 +1,58 @@
+{
+  "models": [
+    {
+      "family": "java250",
+      "key": "java_C0",
+      "title": "Java250: Untuned",
+      "dataset": "Java250",
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "seed": 13
+    },
+    {
+      "family": "java250",
+      "key": "java_C1",
+      "title": "Java250: Random",
+      "dataset": "Java250",
+      "checkpoint": "/home/kushal/Desktop/EL/EmbededV2/EmbedEd/embeded/artifacts/java250_semantic13_recovery_v1/runs/C1_13/checkpoint.pt",
+      "checkpoint_sha256": "aedcedd6537e0ac02531a77a90b46797eaa4960901ee2a714ad958f225c30144",
+      "seed": 13
+    },
+    {
+      "family": "java250",
+      "key": "java_C2",
+      "title": "Java250: BM25",
+      "dataset": "Java250",
+      "checkpoint": "/home/kushal/Desktop/EL/EmbededV2/EmbedEd/embeded/artifacts/java250_semantic13_recovery_v1/runs/C2_13/checkpoint.pt",
+      "checkpoint_sha256": "ced10a98a140715b11b7e6c7da623b21cddfcb10bbf385019b89f06ac4945e79",
+      "seed": 13
+    },
+    {
+      "family": "java250",
+      "key": "java_C3",
+      "title": "Java250: Semantic",
+      "dataset": "Java250",
+      "checkpoint": "/home/kushal/Desktop/EL/EmbededV2/EmbedEd/embeded/artifacts/java250_semantic13_recovery_v1/runs/C3_13/checkpoint.pt",
+      "checkpoint_sha256": "a55368f29b000d5b6033fbb4db20f8d962eb3eac99675ec6753233b376ae0c97",
+      "seed": 13
+    }
+  ],
+  "umap": {
+    "n_neighbors": 15,
+    "min_dist": 0.1,
+    "metric": "cosine",
+    "random_state": 20260928,
+    "n_jobs": 1
+  },
+  "sample_sha256": "27b8defbc423a12218bc38b5f5664f714dbccb0ab0b3bc5e7d5758eedcf9e6a4",
+  "inference": "CPU float32, same original encoder, max512, four threads; no training",
+  "scope": "Seed13 included families; original s-prime seven-panel image retained separately as historical",
+  "panels": 4,
+  "distinct_encoder_probes": 4,
+  "probe_profile": {
+    "sample": "frozen native Java250: 8 problems x16 programs; four train/four test",
+    "encoding": "length-bucketed batches4; CPUfloat32/max512; original ID order restored",
+    "source_sha256": "a9ce40ed1f77fa0a9126e466d1df81fdb126b0a3fc72ca73f08f9f80f58410a5",
+    "encoding_helper_sha256": "7ea559c80e6b61826e41be1fac8cbad06a936269b4c98395089a038d012bd89a"
+  }
+}

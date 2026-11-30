@@ -1,0 +1,12 @@
+{
+  "embedding_sha256": "953707fdcae471903ad49c0f01647ac2274bba331cdd71dcb174970c7fb5e2e4",
+  "projection_sha256": "c6f9cc19b4eb8a86994e56439be5613fa587a482f93d1e5d446e25d79ad4debd",
+  "umap": {
+    "n_neighbors": 15,
+    "min_dist": 0.1,
+    "metric": "cosine",
+    "random_state": 20260928,
+    "n_jobs": 1
+  },
+  "umap_version": "0.5.6"
+}

@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "pid": 587591,
+  "completed": [
+    "java_C0",
+    "java_C1",
+    "java_C2",
+    "java_C3"
+  ],
+  "planned": 4,
+  "started_utc": "2026-11-29T16:50:32Z",
+  "updated_utc": "2026-11-29T16:54:46Z",
+  "current": null,
+  "fragments": 128
+}

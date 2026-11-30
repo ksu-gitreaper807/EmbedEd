@@ -1,0 +1,62 @@
+{
+  "source": "Image_Graphs/umap_panels.png",
+  "source_sha256": "e67d8f7ed25df77e0f3db2c7067ca9e07882e83bd68693e3fe608ab032cbf8fa",
+  "source_size": [
+    3300,
+    1650
+  ],
+  "source_crop_boxes": [
+    [
+      24,
+      192,
+      817,
+      845
+    ],
+    [
+      843,
+      192,
+      1636,
+      845
+    ],
+    [
+      1662,
+      192,
+      2455,
+      845
+    ],
+    [
+      2481,
+      192,
+      3274,
+      845
+    ],
+    [
+      24,
+      924,
+      817,
+      1577
+    ],
+    [
+      843,
+      924,
+      1636,
+      1577
+    ],
+    [
+      1662,
+      924,
+      2455,
+      1577
+    ]
+  ],
+  "checkpoint_fingerprints": {
+    "C1: Random": "b688fc2dd994264a",
+    "C2: BM25": "619f7166669ac423",
+    "C3: Semantic": "cfae3cea034c55c8",
+    "C4: BM25 + filter": "0521c0eedd22030d",
+    "C5: Random + filter": "f03e8af85d413950",
+    "C6: Semantic + filter": "fb38d0addbf58208"
+  },
+  "operation": "Raster re-layout only; original point positions/colors retained; legend redrawn",
+  "limitations": "Raw historical coordinates and fragment sample IDs unavailable locally; not a fresh embedding regeneration or quantitative evidence"
+}

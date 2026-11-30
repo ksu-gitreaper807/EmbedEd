@@ -1,0 +1,16 @@
+{
+  "experiment": "labelled-only-v1",
+  "approved": true,
+  "date": "2026-11-10",
+  "authorization": "Direct user request: recover it, after disclosure that only L-semantic seed 13 lacks a saved checkpoint.",
+  "decision": "Retrain only L-semantic seed 13 in a fresh output root and download/hash-verify all outputs. Preserve the eight completed model backups and original metrics. Release only this dedicated runtime after verified backup.",
+  "allowed_runs": [{"slot": "C3", "seed": 13}],
+  "hardness_gate_sha256": "c67c7d4e80624df9dfce7fb354df38df124f47e8379d7b3f2f71c6b11189f56c",
+  "mining_freeze_sha256": "0868f1a970562b02384fc7237713f876c34fa9de4f8ddc0fd53e15b626e6a8fb",
+  "limits": [
+    "The measured hardness gate remains failed; this is a scoped owner exception",
+    "No other conditions or seeds are approved for retraining",
+    "No change to model, data, loss, hyperparameters or validation-only threshold selection",
+    "No historical metrics replacement, bit-identical recovery claim or HF publication"
+  ]
+}

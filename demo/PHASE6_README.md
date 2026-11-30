@@ -21,14 +21,73 @@ Colab directory and verifies every file. A different destination identity fails
 closed. Checkpoints are trusted project artifacts, not arbitrary uploaded pickle
 files; do not substitute untrusted checkpoints.
 
-## Local UI preview / inference
+## Local NVIDIA GPU setup
 
-With NumPy installed, `python -m demo.compare --port 7866` serves an explicitly
-unavailable-runtime UI at `http://127.0.0.1:7866`. It never invents scores.
-For actual local inference, prepare assets with
-`python -m demo.prepare_compare --dest /absolute/inference_assets`, then launch
-`python -m demo.compare --assets /absolute/inference_assets`. CPU inference is
-supported but has not been promised interactive latency; Colab T4 is the tested path.
+Run from the repository root on Linux with a working NVIDIA driver and `uv`.
+The Python environment and assets are ignored by Git. Do not replace an
+existing unrelated `.venv`; reuse this project's local environment or choose
+a separate directory. This local-only requirements file must not replace the
+Colab notebook's dependency instructions or GPU-matched preinstalled PyTorch.
+
+```sh
+uv venv --python 3.12 .venv
+UV_HTTP_TIMEOUT=3600 UV_CONCURRENT_DOWNLOADS=4 uv pip install --python .venv/bin/python \
+  --index https://pypi.org/simple \
+  --default-index https://download.pytorch.org/whl/cu128 \
+  --index-strategy unsafe-first-match -r demo/requirements-local.txt
+.venv/bin/python -c 'import torch; print(torch.__version__, torch.cuda.is_available())'
+.venv/bin/python -m demo.prepare_compare --dest embeded/artifacts/phase6_local_assets
+```
+
+Preparation downloads and verifies the fixed 39-file, 3.51 GB asset set.
+Public pinned model inputs require no token. CUDA/Python dependencies consume
+additional disk space and bandwidth. Preparation needs the internet; normal
+inference after preparation does not. Never point the loader at arbitrary
+untrusted checkpoint files.
+
+## Start, stop and verify locally
+
+```sh
+bash scripts/run_demo_local.sh
+```
+
+Open `http://127.0.0.1:7860`. The launcher is offline, binds only to loopback,
+and automatically uses CUDA when available. It never downloads, trains or
+publishes anything. To select another port, append `--port 7861`. Stop with
+Ctrl+C in the server terminal; closing the browser alone does not stop the
+server or release its GPU allocation. Run the same command to restart it.
+
+For CPU fallback, use `CUDA_VISIBLE_DEVICES='' bash scripts/run_demo_local.sh`.
+CPU uses float32; CUDA uses float16 autocast. Small numerical differences,
+especially near saturated thresholds, can change a decision across hardware
+or precision modes. Local results are separate from the frozen study results.
+
+Verify the live backend against the existing inference path before starting
+the interactive server, avoiding two model processes competing for GPU RAM:
+
+```sh
+.venv/bin/python -m demo.verify_compare \
+  --assets embeded/artifacts/phase6_local_assets \
+  --out embeded/artifacts/phase6_local_verification --device cuda
+```
+
+This checks all 14 example scores/decisions, HTTP safety and truncation. It
+uses only checked-in illustrative examples, not private user-entered snippets.
+The local proof is separate from `artifacts/releases/phase6/` and does not
+overwrite historical Colab evidence or release ZIPs.
+
+With NumPy installed, `python -m demo.compare --port 7866` still serves an
+explicitly unavailable-runtime UI preview. It never invents scores.
+
+### Verified workstation run
+
+On 26 October 2026 the local RTX A1000 Laptop GPU (4 GB) passed all 14
+original-path parity checks, HTTP safety checks and truncation checks. A warm
+browser comparison took 5.4 seconds; four long snippets completed within the
+GPU budget. Both CPU and CUDA paths were verified; C2 can change a decision
+between precisions because its score is almost exactly at the threshold.
+See `report/phase6_local/README.md` for measurements, warnings and evidence.
+These observations do not replace or modify the historical Colab evidence.
 
 ## Identity and precision
 

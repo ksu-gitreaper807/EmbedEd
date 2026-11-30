@@ -1,5 +1,17 @@
 # Java code clone detection — BigCloneBench / GraphCodeBERT
 
+**Current work (30 November 2026):** the expanded
+[12-page IEEE working paper](paper/compiled/negative_construction_draft.pdf)
+investigates the original hard-negative failure through labelled-only mining,
+controlled clone injection, the 27-setting filter sweep and Java250.
+Its [portable LaTeX package](paper/latex/negative_construction_draft.zip) includes
+the original s′ UMAP reference plus the completed eligibility and native
+Java250 comparisons. See the [paper evidence](report/paper_draft_v1/README.md),
+[selected UMAP gallery](report/umap_gallery/index.html) and [handoff](HANDOFF.md).
+The learned C1 filter remains exploratory and excluded from the manuscript.
+The earlier Phase 5 paper and release receipts below are preserved historical
+deliverables; the expanded paper is a working draft, not a submitted paper.
+
 **Local Phase 5 release candidate (24 October 2026):** see the current
 [completion receipt](artifacts/releases/phase5/closure.json), [release directory](artifacts/releases/phase5/README.md), reconciled
 [project report](PROJECT_REPORT.md), [generated results](report/final/tables.md),
@@ -9,6 +21,9 @@ agent/AI review, not independent human validation. The seven-model Colab webpage
 is now implemented as [Phase 6](PHASE6_PLAN.md), authorized 25 October 2026;
 see its [launch guide](demo/PHASE6_README.md). It is a private temporary demo,
 not public hosting or new experimental evidence.
+The same webpage can also run entirely on this computer: follow the
+[local NVIDIA setup](demo/PHASE6_README.md#local-nvidia-gpu-setup), then run
+`bash scripts/run_demo_local.sh` and open `http://127.0.0.1:7860`.
 The owner authorized publishing this checkout to GitHub `main` on 26 October
 2026. This does not authorize an HF upload, public demo hosting or paper
 submission. Six paper author slots remain blank intentionally; the earlier
@@ -23,8 +38,11 @@ work without modifying the original artifacts.
 
 | Deliverable | Location |
 |---|---|
-| Five-page IEEE paper | [paper/compiled/paper.pdf](paper/compiled/paper.pdf) |
-| Portable LaTeX source | [paper/latex/EmbedEd_IEEE_conference_source.zip](paper/latex/EmbedEd_IEEE_conference_source.zip) |
+| Current 12-page IEEE working paper | [paper/compiled/negative_construction_draft.pdf](paper/compiled/negative_construction_draft.pdf) |
+| Current portable LaTeX source | [paper/latex/negative_construction_draft.zip](paper/latex/negative_construction_draft.zip) |
+| Selected UMAP comparisons | [report/umap_gallery/](report/umap_gallery/) |
+| Historical five-page IEEE paper | [paper/compiled/paper.pdf](paper/compiled/paper.pdf) |
+| Historical portable LaTeX source | [paper/latex/EmbedEd_IEEE_conference_source.zip](paper/latex/EmbedEd_IEEE_conference_source.zip) |
 | Matplotlib figures and image ZIP | [report/figures/](report/figures/) |
 | Phase 5 release and verification evidence | [artifacts/releases/phase5/](artifacts/releases/phase5/) |
 | Phase 6 source/release ZIPs and demo evidence | [artifacts/releases/phase6/](artifacts/releases/phase6/) |

@@ -1,0 +1,20 @@
+{
+  "experiment": "labelled-only-v1",
+  "approved": true,
+  "date": "2026-11-10",
+  "authorization": "User said continue immediately after the explanation that recovering seed-13 weights requires three retraining runs. Interpreted and announced as approval for those three weight-recovery runs.",
+  "decision": "Retrain L-random, L-BM25 and L-semantic at seed 13 in a fresh root, requiring verified local backup after each run. Preserve the original seed-13 metrics and all completed seed-14/15 recovery outputs.",
+  "allowed_runs": [
+    {"slot": "C1", "seed": 13},
+    {"slot": "C2", "seed": 13},
+    {"slot": "C3", "seed": 13}
+  ],
+  "hardness_gate_sha256": "c67c7d4e80624df9dfce7fb354df38df124f47e8379d7b3f2f71c6b11189f56c",
+  "mining_freeze_sha256": "0868f1a970562b02384fc7237713f876c34fa9de4f8ddc0fd53e15b626e6a8fb",
+  "limits": [
+    "Retain the failed hardness gate; this exception does not turn it into a pass",
+    "No changes to training, frozen mining inputs, base revision or validation-only threshold selection",
+    "No original metrics replacement or claim of bit-identical reproduction",
+    "Only three seed-13 reruns; no new seed-14/15 training or HF publication"
+  ]
+}

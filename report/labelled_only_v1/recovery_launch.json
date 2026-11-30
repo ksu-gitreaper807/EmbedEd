@@ -1,0 +1,16 @@
+{
+  "runtime": {
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "probe": 1.0
+  },
+  "bundle_sha256": "896b4d672e82e8aeed570755bc1322dca83e7245c789f56e6ba4694a328e62dd",
+  "probe_manifest_sha256": "90a59c6aa43a3aa7ad3ba5302988152fb10edebd75688fc3e1d5b83508c277b3",
+  "pid": 1354,
+  "started_utc": "2026-11-08T13:55:01Z",
+  "backup_required": true,
+  "seeds": [
+    14,
+    15
+  ]
+}

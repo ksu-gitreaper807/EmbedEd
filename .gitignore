@@ -28,3 +28,24 @@ tmp/pdfs/
 *.out
 *.synctex.gz
 missfont.log
+
+# Downloaded IEEE reference bundles; the paper owns its required class/assets.
+/IEEE-conference-template-062824/
+/IEEEtranBST2/
+/IEEEtranBST2.zip
+/conference-latex-template.zip
+
+# Local draft backups and build transcript; publish the current PDF/source ZIP.
+/paper/compiled/negative_construction_draft.log
+/paper/compiled/negative_construction_draft_v1.pdf
+/paper/latex/negative_construction_draft_v1.zip
+/paper/latex/negative_construction_draft_with_learned_filter.zip
+
+# Regenerable UMAP inference caches and raw probe code. Keep coordinates,
+# hash receipts, figures and paper provenance in version control.
+/report/umap_*/samples.json
+/report/umap_*/models/*/embeddings.npy
+/report/umap_*/models/*/embeddings.npy.part
+/report/umap_*/*.log
+/report/umap_*/*.lock
+/report/umap_*/launch.json

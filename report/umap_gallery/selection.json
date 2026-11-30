@@ -1,0 +1,67 @@
+{
+  "scope": "Historical s-prime reference; six-panel original/labelled comparison; four native Java250 models",
+  "historical_reference": "Image_Graphs/umap_panels.png",
+  "historical_reference_sha256": "e67d8f7ed25df77e0f3db2c7067ca9e07882e83bd68693e3fe608ab032cbf8fa",
+  "selected_cached_keys": [
+    "original_C1",
+    "original_C2",
+    "original_C3",
+    "labelled_C1",
+    "labelled_C2",
+    "labelled_C3"
+  ],
+  "sample_sha256": "e28030ca7376567da8cc35c795652a40c7659000d5403817701d967b9f15b9c2",
+  "umap": {
+    "n_neighbors": 15,
+    "min_dist": 0.1,
+    "metric": "cosine",
+    "random_state": 20260928,
+    "n_jobs": 1
+  },
+  "selection_rule": "All three strategies in both original and labelled-only regimes, seed 13; no selection by cluster appearance or test F1",
+  "excluded": "Contamination dose maps, all 27 filter-grid maps, learned C1 filter",
+  "reason": "Keep representations illustrative and focused; F1 dose curves, grid heatmaps and native-dataset scores answer the other paper questions directly",
+  "new_inference_required": false,
+  "receipts": {
+    "original_C1": {
+      "fingerprint": "867efb41561358b7",
+      "checkpoint_sha256": "d3654dbc9bacdb5f7095bfba59d9d2b193c232cf40f5865ddabe400da2bdb413",
+      "embedding_sha256": "3b3318587f01fb50df13132da940bb31488f7c5e09e0c4e454944c21a285ad44",
+      "projection_sha256": "897d9455c3ff7167cc75ff510a6635e35b3a544cf928bc4d5bdd6b9119cb0b7c"
+    },
+    "original_C2": {
+      "fingerprint": "ac4eec21709f614e",
+      "checkpoint_sha256": "ad777fef79acc508265ba52de81a6e7c95c59b1e496d233631147d14931c4587",
+      "embedding_sha256": "aad710a44fa870b4d82b93eb4f9168a11399ab8048c57976dc9e3cfc71641cb1",
+      "projection_sha256": "a68d29ff28761b4bc74b579eddec76c6c52d41f9ed7986e8a6be91298fca2927"
+    },
+    "original_C3": {
+      "fingerprint": "5228a728adfce53b",
+      "checkpoint_sha256": "98ed0ad769b9a53ce98ddd41c74f132a543c370099f77cf072f85ad0be7137e4",
+      "embedding_sha256": "175cf0f9241e1af0a5a3b843f069b974499ccc48782c14717641c5831838f2e5",
+      "projection_sha256": "da1ab16cc21d0e05889abf05a6a6f219c55d644d41581eeb76c2c5a932664b4d"
+    },
+    "labelled_C1": {
+      "fingerprint": "cc7a70485aa919e5",
+      "checkpoint_sha256": "87e34e259c731039bd02141823ca7a7e644718b40368a00c1ff2ba96b021e702",
+      "embedding_sha256": "e32bf151516ed7c3046781a553deea1b4c8a202fd21f1a4724ff7b50c65500b8",
+      "projection_sha256": "2a644badaf10da96880d074ef04d86944edd239b512228e48999791b10f23336"
+    },
+    "labelled_C2": {
+      "fingerprint": "b50194d6494c24e3",
+      "checkpoint_sha256": "1933d510d0c640de5d455453856120615a3a323486e5a90c09ed1b13eac2ba10",
+      "embedding_sha256": "a99fbcc14c7f97163f3c0a4f922d1185f102962de5dbb2a0728ae733d9ff5813",
+      "projection_sha256": "6c5355a8d6ef110f716e65400802f4d0041f1b45765105a236f2091d79dccb93"
+    },
+    "labelled_C3": {
+      "fingerprint": "bbb25987c4ba6b2a",
+      "checkpoint_sha256": "b334031586c43c50835c5c2e931c70f80ced23ff1afcb35d344e28d59ea3d971",
+      "embedding_sha256": "4476c4ffa953c7779a2e4c6eea59e5b370000cba2533cc58e9b736427aa4c906",
+      "projection_sha256": "b73242f1f4087e00a87d69efd75636ac01bc66631ab0111ceca001f80cbe412b"
+    }
+  },
+  "java250_comparison": "../umap_java250_seed13/plan.json",
+  "java250_status": "complete",
+  "java250_verification": "../umap_java250_seed13/verification.json",
+  "no_remaining_inference_required": true
+}

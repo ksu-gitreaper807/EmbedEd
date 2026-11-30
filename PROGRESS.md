@@ -1,6 +1,342 @@
 # PROGRESS.md — what has been done, measured, inferred and decided
 
+## Meaning-filter outcomes and Semantic recovery — 28 November 2026
+
+BM25+C1-filter seed13 .8850 is fully backed up. Semantic observed .8821 after
+4k steps, but its VM vanished during checkpoint transfer (9/15 chunks saved).
+Two server checks found no runtime; original partial evidence preserved.
+Owner continuation now runs a single fresh Semantic seed13 replacement under
+meaning_filter_semantic13_recovery_v1; BM25 is adopted, not trained again.
+Teacher embeddings/cutoff .7219855785369873, all triplets/data/recipe unchanged.
+Local/remote Semantic-only guards and legacy tests:51 passed. Controller306317,
+inhibitor306311. Live state determines actual progress. Read recovery report;
+keep lost-run metric separate from the new complete replacement result.
+
+## C1 meaning-filter pilot setup — 28 November 2026
+
+Authorized two seed13 models: BM25 and semantic, original candidate pools,
+frozen labelled-random C1 teacher. Float32 inference and validation-only
+cutoff calibration precede frozen mining and Colab training; unchanged original
+32k-triplet recipe. Strict score cutoff, distinct legal negatives, no cutoff
+relaxation on padding. Shared runner preserves legacy paths and now dispatches
+by meaning-filter-v1 protocol. Initial 26 tests passed, including two-run scope,
+threshold equality, eligibility and backup gating. Expanded suite: 49 passed,
+including teacher transport checks. Slow unfinished CPU inference is preserved
+as a preflight; a dedicated Colab GPU now prepares hash-verified teacher
+embeddings before releasing and launching the two model-training sessions. See
+`report/meaning_filter_v1/README.md` and live preparation/campaign state.
+
+Java250 Semantic recovery finished: C3 .8526, C0 .6654, full verified backups,
+final results and runtime released. C1 .9175 and C2 .9067 were preserved.
+
+## Java250 missing Semantic checkpoint recovery — 28 November 2026
+
+Latest: chunked-upload retry controller73950 succeeded. Snapshot10:36:08 IST
+confirmed Semantic seed13 at25/4000 steps, loss .1122, process alive. C1/C2
+weights remain preserved; failed pretraining attempt73027 is historical.
+
+Owner authorized exactly fresh Semantic seed13, no Random/BM25 retraining.
+Old dataset and mined inputs verified and copied; both preserved complete
+model backups rehashed. New `java250_semantic13_recovery_v1` root keeps old
+Semantic .7669 observation/manifest separate. Original training recipe unchanged;
+untuned reference evaluation follows verified checkpoint backup. 22 focused
+tests passed. Initial large source upload failed before training and released
+its VM. Archived failure/source evidence; retry uses hash-verified32MiB upload
+parts, without altering training/data. Inspect live state for actual execution.
+See `report/java250_v1/SEMANTIC13_RECOVERY.md`; no paper/Git/HF publication.
+
+Contamination v2 is complete: all12seed13 model backups, finalized results and
+runtime release confirmed. Its initial seed13-only scope migration is history.
+
+## Contamination scope revised: three methods, seed13 only
+
+Owner approved Random/BM25/Semantic x four doses, 12 models total, not three
+optimizer seeds. Old queue controller405069 stopped without interrupting
+Random0 GPU training. Transition supervisor518175 will back up and adopt that
+exact Random0 run (four Random triplet files byte-identical between scopes),
+then launch remaining11 v2 jobs. No seed14/15 or automatic v1 continuation.
+New inputs frozen at `contamination_methods_v2`; shared clone/slot/anchor design
+verified across methods; 48 focused tests passed. Keep three matched0% controls;
+old labelled-only runs are not substitutes. Read METHOD_SCOPE_V2.md and live
+transition/v2 state rather than obsolete launch notes below. No old data removed.
+
+## Controlled contamination 12-run campaign launched — 27 November 2026
+
+Owner authorized "start training" after seven-anchor replacement proposal and
+space checks. Four nested fixed contamination sets (0/10/20/40%, exactly
+0/3200/6400/12800 known-clone slots out of32k), seeds13–15, twelve fresh runs.
+All conditions share revised1600 anchors; only seven original pairs replaced
+deterministically. 0% controls are newly trained, not borrowed from prior data.
+Original trainer/encoder/settings bytes and hyperparameters retained; same
+validation/test pairs, tie-safe validation thresholds, no test-based selection.
+Direct labels only, conflicts/self/paired-positive/test candidates excluded.
+Input freeze and measured difficulty changes are recorded in HANDOFF and the
+new `report/contamination_v1/README.md`. 46 focused tests passed.
+
+Controller405069 and sleep/lid guard405061 launched18:52:21 IST. Initial
+Colab T4 allocation succeeded, remote preflight passed; live snapshot18:55:48
+IST confirmed optimizer training at25/4000 steps, loss.0518, worker alive.
+Read `contamination_v1/campaign_status.json` for subsequent progress.
+Dedicated T4 per job; complete verified
+local backup required before release/next model. Read-only console opened.
+Workspace ~49GiB free; no external storage, deletion, push or Java250 rerun.
+
+## Java250 pilot authorized and launched — 27 November 2026
+
+Three new runs only: J-random, J-BM25, J-semantic, seed 13, isolated from the
+completed 27-run BCB filter sweep. User approved problem-disjoint whole-program
+Java250 adaptation with original training settings. Official 75k source was
+verified; 3 normalized duplicates and 922 cross-problem identical-512-token
+inputs were excluded before outcomes, leaving 74,075 programs. Train/valid/test
+problems 125/62/63, programs 37021/18385/18669, fixed 20k balanced eval pairs.
+21.24% of training programs truncate at unchanged 512 tokens; final identical
+model inputs across splits: zero. Initial outcome-free draft and failed source
+download remain preserved. Dataset freeze and source identity in HANDOFF.
+
+Original train/encoder/settings/rankers byte-verified against frozen BCB source;
+50 focused tests passed. Training budget remains 32k triplets, batch8, one
+epoch, fp16, margin.1, lr2e-5, and original optimizer/schedule. Training-only
+mining, class-identity eligibility, split/pair construction, and tie-safe
+evaluation changes are disclosed in `report/java250_v1/README.md`.
+
+Detached controller 270137 / sleep-lid inhibitor 270129 launched 09:38:17 IST.
+T4 allocated; source verified and setup tests passed. Snapshot at 09:39:44 IST
+confirmed live encoding/mining at 32/37,021 training programs, before optimizer
+training. Inspect live artifact state for later progress. Remote worker waits for a verified local
+prepared-input backup, then each checkpoint backup before proceeding. C0 is
+an untuned reference, not extra training; no seeds14/15, tuning or publication.
+
+## Final two grid configurations resumed — 22 November 2026
+
+Twenty-five configurations are fully backed up. BM25 .50/skip20's runtime
+disappeared after its last observed 950/4000 steps; no local checkpoint exists.
+The owner requested continuation. Server absence was confirmed, interruption
+evidence archived, every saved backup and frozen input/source hash reverified,
+and 26 focused tests passed. Controller PID 434180 launched at 21:02:04 IST to
+restart that unfinished configuration, then final Semantic .50/skip20, both
+seed 13. A live snapshot at 21:04:04 IST confirmed the replacement T4 training
+at 25/4000 steps (loss 0.1112), process alive. Read live state for later progress.
+No completed model, mining list, recipe or test-selection protocol changed.
+Sleep/lid protection remains active; no automatic repeat of the old sleep intent.
+
+## Usage verified and diagnostic setup passed — 22 November 2026
+
+Colab reported 70.69 compute units, 0.00/hr and no active assignments before
+this attempt; no evidence of exhausted paid balance. Fresh T4 allocation and
+a 4.63-second kernel probe succeeded. Stage-instrumented original preparation
+completed in 31.71 seconds with CUDA and all 19 remote tests passing. Previous
+setup timeout did not reproduce; exact past cause remains unknown. Diagnostics
+did not launch training or modify frozen worker/data/recipe.
+
+All 15 full backups, frozen inputs and source ZIP reverified; 26 focused local
+tests passed. Normal detached controller PID 337665 resumed at 10:19:21 IST,
+starting Random .40/skip 20/seed 13 on the prepared runtime. Twelve remain.
+Remote snapshot at 10:20:12 IST reported `training`, process alive, with the
+first step counter not emitted yet. Read live state for subsequent progress.
+Sleep/lid protection
+was confirmed active; no repeat of the previously fulfilled sleep request.
+
+## Explicit retry underway — 22 November 2026
+
+Owner requested retry again. Frozen inputs/source verified, fresh T4 source
+upload succeeded, controller PID 331303 resumed for Random .40/skip 20. As of
+09:40 IST, state is `preparing_runtime`, not confirmed training. Fifteen saved
+models are unchanged, twelve pending; sleep protection is active. Consult live
+status for setup completion/timeout rather than prior attempt notes below.
+
+## Resume blocked during Colab setup — 22 November 2026
+
+No new training started after the requested continuation. Random .40/skip 20
+setup timed out at 330 seconds; one fresh retry failed during source upload.
+Both unused runtimes were released. Fifteen backups remain verified; twelve
+configurations pending. Campaign is `needs_attention`, no allocation active.
+Sleep/lid protection remains active; no saved model or recipe changed. The
+fulfilled one-time sleep request remains archived, not scheduled again.
+
+## Resumed after sleep — 22 November 2026
+
+The requested single-run sleep completed successfully: Semantic .40/skip 10
+saved at validation F1 0.4016, runtime released, suspend requested at 03:07 IST.
+Owner then requested continuation. Fifteen full backups reverified; all 59 tests
+passed. The completed sleep intent/logs were archived separately, and the normal
+controller relaunched at 09:23:14 IST for twelve remaining configurations,
+starting Random .40/skip 20/seed 13. Re-enable sleep protection; do not repeat
+the fulfilled one-time suspend request. Read live state for actual progress.
+
+## Finish current run and suspend request — 22 November 2026
+
+Owner requested laptop sleep after current Semantic .40/skip 10/seed 13.
+The multi-run controller was stopped locally only; remote training continues
+under a detached finish/sleep wrapper. It reuses backup/ack/VM-release checks
+and blocks the next allocation. It will request non-forced suspend only after
+local output hash verification, runtime release and sleep-inhibitor exit.
+Transfer/release failure does not trigger sleep or another run. All 59 focused
+tests passed, including ordering and failure-path safety tests. Request is
+armed, not yet completed; actual state is in `sleep_after_current.json` and
+`campaign_status.json` under the filter-sweep artifact root.
+
+## BM25 recovery rerun authorized — 22 November 2026
+
+Owner authorized continuing with a rerun of BM25 .40/skip 10/seed 13 after
+its runtime/checkpoint loss. Thirteen full backups reverified; 53 tests passed.
+Partial files and the old observed validation F1 0.4351 were archived apart
+from the replacement. Controller relaunched at 01:26:05 IST in session
+`embeded-fs-bm25_j40_h10-13-r1`, with fourteen pending configurations including
+this rerun. No completed model is retrained. Frozen worker/data/recipe unchanged;
+sleep protection remains active. Check live campaign state for actual progress.
+
+## Lost checkpoint recovery attempt — 21 November 2026
+
+Thirteen grid models are complete locally; Random .40/skip 10 validation F1
+is 0.6830. BM25 .40/skip 10 finished at observed validation F1 0.4351 but only
+one verified 32 MiB chunk of its 475.6 MiB checkpoint was downloaded. Owner
+requested recovery. Two fresh session checks ultimately reported no active
+sessions; target runtime was not found. Partial files and score are preserved;
+the missing weights cannot be recovered from that chunk. No rerun started.
+Campaign is `needs_attention` pending owner direction on retraining, with all
+thirteen completed backups untouched. See the recovery attempt receipt.
+
+## Preparation timeout retry — 21 November 2026
+
+Random .40/skip 10 setup timed out before training after reconciliation of
+the twelve backups. The continuation retry increases only preparation waits
+to 300 seconds remote / 330 seconds local; snapshot/ack budgets stay 30/60.
+Regression proof added; 53 focused tests passed. Frozen worker source ZIP,
+training inputs, model recipe and evaluation are unchanged. No completed
+model was retrained. Check campaign status for actual retry progress.
+
+## Backup reconciliation and continuation — 21 November 2026
+
+Twelve models are fully backed up, including BM25 .40/skip 0 (validation F1
+0.3959) and Semantic .40/skip 0 (0.3302). The last pause occurred on the
+remote backup-acknowledgment call after successful local download. The old
+runtime was gone at resumption; all files in all twelve backups were freshly
+hash-verified and Semantic was recorded complete from that independent local
+evidence, without retraining. Prior state and reconciliation receipt are
+preserved. The controller resumed at 20:02:19 IST with fifteen configurations
+remaining, starting Random .40/skip 10/seed 13. Frozen data/recipe unchanged;
+sleep protection remains active and about 24 GiB is free. Live state is the
+source of actual allocation/training progress, not this launch note.
+
+## Setup recovery — 21 November 2026
+
+Ten configurations are fully backed up, including Random .40/skip 0
+(validation F1 0.7531). BM25 .40/skip 0 setup timed out before training;
+owner requested continuation. Ten backups and frozen inputs/source reverified,
+52 focused tests passed. An upload retry failed and released its unused runtime;
+a bounded diagnostic retry succeeded, and the controller resumed on the fresh
+T4 after CUDA/19 remote checks passed. See campaign status for actual training
+progress. Sleep protection remains active. About 6.3 GiB free means the queue
+will eventually hit its 2 GiB reserve without additional disk space; no files
+were deleted. Seventeen configurations remain, including the current one.
+
+## Keep-awake protection — 21 November 2026
+
+The existing controller remained active; no duplicate training was launched.
+Five models are backed up, including BM25 .30/skip 10 (validation F1 0.5786).
+Owner-requested native sleep/idle/lid-switch inhibition was installed and
+verified through logind; five lifecycle checks passed. It is temporary, not
+a permanent power-setting change, and releases after completion or a safe
+stop with runtime release. It stays active through connection/backup errors.
+See the live campaign and keep-awake receipts in the filter-sweep artifact root.
+
+## Owner-requested restart — 21 November 2026
+
+Restart authorized after the safe stop. All four complete backups and frozen
+input/source hashes reverified; 52 focused tests passed. The detached controller
+was relaunched at 07:59:38 IST to restart BM25 .30/skip 10/seed 13 from zero
+(no checkpoint at the previous stop). There are 23 configurations remaining,
+including this run; completed models are skipped. Stop evidence is preserved.
+Live allocation/training state is in the campaign status file, not this note.
+
+## Owner-requested safe stop — 20 November 2026
+
+Campaign is stopped, not running. The local controller was stopped first;
+BM25 .30/skip 10 was then stopped at step 425/4,000 without a checkpoint.
+Its logs were saved locally and verified before releasing its T4; the session
+is no longer listed. No automatic resume. Four complete models were reverified,
+including the successful Random .30/skip 10 rerun (validation F1 0.7671,
+separate from the lost run's 0.7648). There are 23 configurations pending,
+including the stopped BM25 run. See live `campaign_status.json` and the
+`user_stop_receipt.json` in `embeded/artifacts/filter_sweep_v1/`.
+
+## Checkpoint-loss rerun — 20 November 2026
+
+Three .30/skip 0 configurations are complete and locally verified: validation
+F1 random 0.7594, BM25 0.5451, semantic 0.7328. Random .30/skip 10 finished
+with observed validation F1 0.7648, but its runtime disappeared before the full
+checkpoint was retrieved (320/475.6 MiB). The owner explicitly authorized a
+rerun. Partial files and the old score were archived separately, not deleted
+or combined with the replacement. All completed backups reverified and 52
+focused tests passed. A detached controller was relaunched on unchanged frozen
+inputs/source/recipe; 24 configurations remain including this rerun. Session:
+`embeded-fs-random_j30_h10-13-r1`. Current status remains authoritative in
+`embeded/artifacts/filter_sweep_v1/campaign_status.json`; no new completed
+model is claimed from this launch note.
+
+## Resume — 20 November 2026
+
+Owner requested continuation of the stopped 27-run seed-13 filter sweep.
+One completed Random .30/skip 0 run is locally hash-verified (validation F1
+0.7594); 26 configurations remain. BM25 .30/skip 0 restarts from zero because
+the stopped run had no checkpoint at step 250/4,000. Stop evidence and the
+pre-resume state are preserved. All 52 focused tests passed again; frozen
+inputs, source bundle and training recipe are unchanged. The detached controller
+has been relaunched with `--resume`; actual live state, not this launch note,
+is `embeded/artifacts/filter_sweep_v1/campaign_status.json`. No seeds 14/15,
+test-based selection, automatic publication or Git push are authorized here.
+
+## Current: seed-13 original-pool filter sweep — 19 November 2026
+
+Owner scope: exactly 27 runs, three strategies × three Jaccard cutoffs × three
+head-skip values, all seed 13. No 14/15 repeats. CPU preparation froze all
+27 × 32,000 triplets; an independent check passed all 864,000 rows and 52
+focused tests passed. See `report/filter_sweep_v1/cpu_preflight.json` for hashes
+and the disclosed semantic tied-ranking reproduction difference.
+
+The detached controller was launched at 09:49:11 UTC / 15:19:11 IST; its
+initial T4 session is `embeded-fs-random_j30_h00-13`. Actual live state is in
+`embeded/artifacts/filter_sweep_v1/campaign_status.json`, not this launch note.
+Each completed run is backed up locally before releasing its dedicated T4 and
+starting the next. Validation-only selection is locked before any test metric
+is computed. The console is read-only. See `report/filter_sweep_v1/README.md`.
+
+## Current recovery — 10 November 2026
+
+Seed-13 L-random/L-BM25 recovery completed and backed up at F1 0.8950/0.8884,
+but that runtime disappeared before semantic output was retrieved. Eight model
+checkpoints are safe. Owner authorized a fresh single L-semantic seed-13 job
+using unchanged data/model/training and mandatory local backup, with runtime
+release only after verification. New session `embeded-labelled-semantic13`;
+local status `embeded/artifacts/labelled_semantic13_recovery_v1/supervisor_status.json`.
+See `report/labelled_only_v1/SEMANTIC13_RECOVERY.md`; older progress below is
+historical. No completed semantic recovery is claimed without its backup proof.
+
+## Latest update — 10 November 2026
+
+Six seed-14/15 recovery runs completed with all 42 output files locally
+hash-verified, including checkpoint weights and predictions. Their F1 values:
+L-random 0.8982/0.8980, L-BM25 0.8848/0.8892, L-semantic 0.8982/0.9001
+(seeds 14/15). Original seed-13 metrics remain unchanged.
+
+Three seed-13 model-weight recovery reruns were authorized and launched in
+`embeded-labelled-seed13-recovery` at 01:24:55 IST. This uses a separate output
+root and mandatory verified-local-backup gate. Local status:
+`embeded/artifacts/labelled_seed13_recovery_v1/supervisor_status.json`.
+See `report/labelled_only_v1/SEED13_RECOVERY.md` for tests, transport proof and
+launch provenance. These rerun metrics will remain separate from the original
+seed-13 metrics; no automatic change to the earlier three-seed summary.
+
 ## Current progress — 8 November 2026
+
+**Later update (19:25 IST):** original seed-14/15 runs reportedly finished but
+their runtime disappeared before remaining outputs were downloaded. Do not
+read the earlier table below as current live state. Owner-authorized recovery
+reruns of all six seed-14/15 conditions now use a mandatory verified-local-backup
+gate and detached local supervisor. A real 40 MiB transfer test passed before
+launch; 21 local focused tests passed. See
+`report/labelled_only_v1/RECOVERY.md` and `recovery_launch.json` for evidence.
+Seed-13 metrics are preserved; no seed-13 recovery retraining was launched.
 
 The Phase 0/1 log below is historical; current resumption context is in
 `HANDOFF.md` and `report/labelled_only_v1/README.md`.

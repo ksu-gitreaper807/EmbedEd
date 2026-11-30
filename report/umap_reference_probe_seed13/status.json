@@ -1,0 +1,25 @@
+{
+  "status": "stopped_scope_narrowed",
+  "pid": 576052,
+  "completed": [
+    "original_C0",
+    "original_C1",
+    "original_C2",
+    "original_C3",
+    "original_C4",
+    "original_C5",
+    "original_C6",
+    "labelled_C1",
+    "labelled_C2",
+    "labelled_C3"
+  ],
+  "planned": 53,
+  "started_utc": "2026-11-29T16:08:34Z",
+  "updated_utc": "2026-11-29T16:45:15Z",
+  "current": "random_noise00_seed13",
+  "fragments": 414,
+  "stopped_utc": "2026-11-29T16:48:14Z",
+  "reason": "Owner requested only paper-relevant UMAPs; selected comparison uses completed caches",
+  "selected_gallery": "../umap_gallery/index.html",
+  "no_further_inference_required": true
+}

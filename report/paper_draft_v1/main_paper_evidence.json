@@ -1,0 +1,154 @@
+{
+  "labelled_by_seed": {
+    "C1": [
+      0.895,
+      0.8982,
+      0.898
+    ],
+    "C2": [
+      0.8884,
+      0.8848,
+      0.8892
+    ],
+    "C3": [
+      0.8942,
+      0.8982,
+      0.9001
+    ]
+  },
+  "labelled_means": {
+    "C1": 0.8970666666666667,
+    "C2": 0.8874666666666666,
+    "C3": 0.8975
+  },
+  "contamination": [
+    {
+      "method": "random",
+      "dose": 0,
+      "f1": 0.9025
+    },
+    {
+      "method": "random",
+      "dose": 10,
+      "f1": 0.8593
+    },
+    {
+      "method": "random",
+      "dose": 20,
+      "f1": 0.8085
+    },
+    {
+      "method": "random",
+      "dose": 40,
+      "f1": 0.6694
+    },
+    {
+      "method": "bm25",
+      "dose": 0,
+      "f1": 0.8948
+    },
+    {
+      "method": "bm25",
+      "dose": 10,
+      "f1": 0.8461
+    },
+    {
+      "method": "bm25",
+      "dose": 20,
+      "f1": 0.8165
+    },
+    {
+      "method": "bm25",
+      "dose": 40,
+      "f1": 0.6801
+    },
+    {
+      "method": "semantic",
+      "dose": 0,
+      "f1": 0.9023
+    },
+    {
+      "method": "semantic",
+      "dose": 10,
+      "f1": 0.8827
+    },
+    {
+      "method": "semantic",
+      "dose": 20,
+      "f1": 0.8385
+    },
+    {
+      "method": "semantic",
+      "dose": 40,
+      "f1": 0.6975
+    }
+  ],
+  "sha256": {
+    "embeded/artifacts/labelled_seed13_recovery_v1/runs/C1_13/eval_metrics.json": "98c3d1cf502b4f65208758d55f6674d3aeb49d3473fd5827d299676e515540a4",
+    "embeded/artifacts/labelled_seed13_recovery_v1/runs/C2_13/eval_metrics.json": "aa7185b4eab6efac04b5ba1e1abd9b19c8d184bf425314bf339f185dd8f7a7bf",
+    "embeded/artifacts/labelled_semantic13_recovery_v1/runs/C3_13/eval_metrics.json": "e6008e4cfef6d737e187faa762ec9d414d038cda3811bea8eb36858dd536a42a",
+    "embeded/artifacts/labelled_recovery_v1/runs/C1_14/eval_metrics.json": "4ac658e04c997e9137559a06a47022294419e5d081c2165eba01cbc2e97bab6f",
+    "embeded/artifacts/labelled_recovery_v1/runs/C2_14/eval_metrics.json": "54beeb427fbfa5c311f45ba2df3701a31a45264aa6ebfedaeae3a270fafb881f",
+    "embeded/artifacts/labelled_recovery_v1/runs/C3_14/eval_metrics.json": "f9b8b83ff6f64d3730d0a212ec76db2f69240751b40419795a878aacfa108a7a",
+    "embeded/artifacts/labelled_recovery_v1/runs/C1_15/eval_metrics.json": "8a1ae429e0b3c3585ab28db438df12d82398816d0046a50340f0a96f65c01aa1",
+    "embeded/artifacts/labelled_recovery_v1/runs/C2_15/eval_metrics.json": "f1dc0173fea97f333fd930cf7afb8c61bc164fcf3d18ee50abfd0eaafe476eb4",
+    "embeded/artifacts/labelled_recovery_v1/runs/C3_15/eval_metrics.json": "48f3b83e7e8a18e7144a27a9cd593324e8f5ac1e9238bf250e6de48b6bb4c8b4",
+    "embeded/artifacts/contamination_methods_v2/results.json": "572dadf88776af2334948cdfc01af4fe7dd1310b04a221df641d411fd2e873c8",
+    "report/final/results.json": "8006ba3b77c0f53bbc31887ce0b4e088d6d1027b0f0ab1ce63c22c6eb1964c1b",
+    "embeded/artifacts/filter_sweep_v1/results.json": "db794db94fb306313c6c6e43d35464893766a10e3a709f55c6a514f682346742",
+    "embeded/artifacts/filter_sweep_v1/winner_lock.json": "58d60a4babd744464bd5d6437b6c0be38cacc05a1d31188f0e9be5849ce25ee8",
+    "embeded/artifacts/java250_semantic13_recovery_v1/results.json": "945ac77c4788c367fc66fdc060885eea253bd2f6ba2f844f77138377954d1466",
+    "embeded/artifacts/contamination_methods_v2/protocol.json": "d982b0de5b07e0290f3f454be17f9d7f34fd15ff5a30c8036ddbda8c96a46a88",
+    "embeded/artifacts/contamination_methods_v2/freeze.json": "df6dc960251271daae400a2ed2e8d263271f4beb790630a49f858aaff3e27cde",
+    "embeded/artifacts/labelled_only_v1/labelled_freeze.json": "0868f1a970562b02384fc7237713f876c34fa9de4f8ddc0fd53e15b626e6a8fb",
+    "report/final/numbers.tex": "2173c8e2e215be40b70c87f45e68f01fd91e1d15fe4efdd615ce5122fea07c00",
+    "report/final/benchmark.tex": "97e9ae0c78542e4ae97474bff5e9b84a94f1144d5b6f0fc41c6e428e14b7e3be",
+    "report/final/generalisation.tex": "9de39fb84acc278b569dd2e0909b1e4b598018cff6814661e82a4798f247bccb",
+    "report/human_ai_calibration_2026-11-07/agreement_summary.md": "0fb8e07bed961946d03ad930347e8d07f37f0f51ac8fd0fe101678b32986b45a",
+    "FINAL_SPEC.md": "46cdd0bdbc37d77883039a26a827a8dd17eeb3b6adca1d9a044fe6d5adebce22",
+    "SCOPE.md": "aba6ae692b406e9a5b7c25a03bb0d2d32ea4023541e46c53bf0f3975c761bd5e",
+    "PHASE3_PLAN.md": "0bb3880878a1d070a48f3b58465611eb650d9e826911e13e974d088371c97e29",
+    "report/measurements.md": "d844f008bb5a4dcbe1133dee979971b61262669f00a9d61d4772c73dea823ad5",
+    "report/final/audits.tex": "3f3a85957a354c8f7ce7e0541788862c9ff2a5864effcec24991b64aa4071c49",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/C1_13/predictions.npz": "8081a668a7cbe4dd665d73e27c1a30884ab9e0820fb33b67b7bc39e80f204ce6",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/C1_13/eval_metrics.json": "10a09b005c8a4299d0ee7f387b36ecf47a7d0a7b756af4109b929151b0a0af37",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/C1_14/predictions.npz": "4626112f7c0a0a441abd6f07f7cead0b9422795c55f2fc7268ea8a6037390581",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/C1_14/eval_metrics.json": "0b1fcf44bb262fd604a0ba7b4055c46eb64b1f8accb6dc71fafcd2ab813f12d2",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/C1_15/predictions.npz": "e2ee29813722db65db6a45377dbf738c04ccc954532e853eaf166ebc2db49347",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/C1_15/eval_metrics.json": "9140315e1b793f555b6a4eff358650b7f3c55bfaf1e3e7b953a9db5e7ac1a960",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/C2_13/predictions.npz": "a5eb4821c561bd7abcdff1642ed76b605cca0b0d1e27c0ec7eef7dc783b27829",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/C2_13/eval_metrics.json": "a2c1f4ce90952782c124344a7a99b4154ae22b23b95d398065e050f65f5417dd",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/C2_14/predictions.npz": "0fdd43478f9fdfece099fed4972272801947e60ffea2b77a4719db50aa3847f2",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/C2_14/eval_metrics.json": "5c79b00cabad2971ca45d085b3d0867915119de0266c7b43b9975ac2229a227d",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/C2_15/predictions.npz": "c07e88ebe187989d64643d67bf989b322603060c5a3ae885ee0900c4ed47c871",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/C2_15/eval_metrics.json": "d4116c57cfefc1ae53150db1246d16b0088ee02e2839fc24f8321f872c5f7500",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/C3_13/predictions.npz": "d42198e63a43042a5856929280d74fd81c469bbda74f8ba490efb9f6d1c6416a",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/C3_13/eval_metrics.json": "4b00f883d6ff8d496c1930728efbcf924a7b9e466e7b08c063b384fed1c80572",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/C3_14/predictions.npz": "c3372bd983bfc28455087b8d4a9cceacbeab5789b4c8d28bacb453f142e1b2ae",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/C3_14/eval_metrics.json": "53489d2bac660fb0fdee1953338f51076981720f90f1eea56204d9cecc0957cc",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/C3_15/predictions.npz": "c37702a1d5f33cb7ccaf3a3ea565b533158fd32eeea3a8feaf351e75a1e4d6af",
+    "artifacts/phase4_exports/2026-10-23/hf_snapshot_e3144bea/artifacts/runs/C3_15/eval_metrics.json": "ad530d280fff754ce3a9e584a6683f33e92f20f81ff8e8b8771a0e93e8e09940",
+    "report/paper_draft_v1/seed_variation.json": "bc363fc97245d88699ec0aaef13ed4e3ff57e4f6d96e4ac922127425753c4770",
+    "Image_Graphs/umap_panels.png": "e67d8f7ed25df77e0f3db2c7067ca9e07882e83bd68693e3fe608ab032cbf8fa",
+    "report/paper_draft_v1/historical_umap_provenance.json": "8a2b1fcda53dab34ac4f2764da97139d0f313e31fc336e13dc622222d194c3a8",
+    "scripts/analyse_original_seed_variation.py": "205f79d7fc431fd1177c46b0a53df849b557404bc262a737a8a8e30c4fd3a11d",
+    "scripts/layout_historical_umap.py": "544cd8ffa38465d45f82624316762ea3e457c764bb372b4e91c9dbf1921b2674",
+    "report/paper_draft_v1/eligibility_umap.pdf": "a71434d11d32d3b0072120067d9d8fd1adc683ea4c9990c0032bf45b6b6f14f8",
+    "report/paper_draft_v1/java250_umap.pdf": "fb6c3471ac86401036afe812782f3dd5310d8fdc36dd3359bf6ad12f915155fd",
+    "report/paper_draft_v1/fresh_umap_provenance.json": "41a577760b0a5624fe3620ab075d96b3c170c371a1b391e772d4e2f7973d27c9",
+    "scripts/layout_manuscript_umaps.py": "3d0ad3cdd7f96e02e9f66e650aa3bc5b6fb230c4ceda3881f40128b8e31646c8",
+    "paper/negative_construction_draft.tex": "6ce5c516369659bcc05e6c211bc2442ffdb713e8058b35f2e77ee6dba3d77296"
+  },
+  "seed_diagnostics": {
+    "report": "seed_variation.json",
+    "policy": "Same float32 array >= saved Python-float threshold predicate as historical confusion export",
+    "note": "Frozen-score replay and one-step counterfactual; no threshold retuning"
+  },
+  "umap_scope": {
+    "historical_sprime": "Original seven-model reference raster re-layout; coordinates unchanged; unavailable historical raw sample receipt disclosed",
+    "eligibility": "Completed six-model benchmark original/labelled comparison on reconstructed shared s-prime414 transfer probe",
+    "java250": "Completed four-model native Java250 comparison on128 programs from8 frozen problem groups;4 train and4 test",
+    "excluded": "Contamination-dose, filter-grid and learned-filter UMAPs",
+    "provenance": "fresh_umap_provenance.json"
+  }
+}

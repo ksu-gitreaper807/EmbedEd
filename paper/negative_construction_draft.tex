@@ -1,0 +1,686 @@
+% Working draft, 29 November 2026. Historical paper.tex is preserved.
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,graphicx,array}
+\usepackage{placeins}
+\usepackage{balance}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\input{../report/final/numbers.tex}
+\title{When Harder Negatives Hurt: Investigating Java Clone Detection}
+\input{../report/paper_draft_v1/authors.tex}
+\begin{document}
+\maketitle
+\begin{abstract}
+Hard negatives are intended to provide more informative contrastive training
+than random negatives, but difficult code pairs may also contain unlabelled
+clones. We begin with an experiment comparing random, BM25 and semantic
+negatives under a fixed mean-pooled GraphCodeBERT and triplet-loss recipe.
+The original specification considered improvement with hardness, an
+inverted-U response, and a flat outcome. Instead, three-seed test F1 was
+0.7533 for random selection, 0.2542 for BM25 and 0.2728 for semantic mining.
+We investigate this failed expectation rather than treating the ranking as
+universal. Hardness diagnostics show that the intended sampling contrast was
+present; prediction behavior and AI-review audits motivate, but do not prove,
+a false-negative explanation. Token filtering partially recovers performance.
+Follow-up eligibility restrictions, controlled clone injection, a 27-setting
+filter grid, and generalization checks test different parts of that explanation.
+Explicit non-clone eligibility substantially narrows the original gap, while
+clone injection degrades all three strategies under its specified procedure.
+The combined evidence explains why the original result
+cannot be interpreted through hardness alone, while leaving the causal
+contribution of contamination and recipe limitations unresolved.
+\end{abstract}
+\begin{IEEEkeywords}
+code clone detection, negative sampling, contrastive learning, label noise,
+GraphCodeBERT, empirical software engineering
+\end{IEEEkeywords}
+
+\section{Introduction}
+A contrastive code encoder is trained not only by the examples designated
+as similar, but also by the examples it is told to distinguish. Random selection
+provides inexpensive negatives; lexical and embedding-based mining prioritize
+examples that appear harder to separate. However, a high-ranking candidate
+may be an informative non-clone or a clone whose relationship is absent from
+the available labels. Ranking, eligibility and correctness are different
+properties of a negative, although they can change together in practice.
+
+The project began by asking whether harder negatives improve Java clone
+detection and whether the sampling strategy changes unseen-functionality
+performance. The anticipated benefit was informative discrimination: random
+non-clones can be easy, lexical negatives share surface structure, and semantic
+negatives can demand finer distinctions between embedding-near programs.
+The original specification also anticipated an inverted-U response if the
+hardest negatives became harmful; monotone improvement was one competing
+hypothesis, not an established expectation from all prior literature.
+
+The first benchmark experiment did not show a modest tradeoff between BM25
+and semantic mining. Both were far below random selection, near the weak
+all-positive F1 reference. This unexpected result is the central observation
+of the paper. We first present its expectation, measurements and diagnostic
+evidence, then ask \emph{why harder negatives failed here and which subsequent
+experiments support or limit each explanation}. The later campaigns are
+investigations of this result, not replacements for the initial research question.
+
+We follow that question through diagnostics and targeted interventions.
+The original hardness measurements, prediction behavior, audit and
+functionality holdout establish what needs explaining. We then
+restrict candidates to explicit non-clone labels to test sensitivity to
+eligibility. Because this restriction also changes candidate difficulty, we
+then inject known clones into matched clean-negative controls to test a
+specified corruption procedure. Since corruption sensitivity does not tell us
+how to select a useful filter, we evaluate overlap and rank-skip settings.
+We later examine problem-disjoint Java250, rather than assuming that the
+explanation generalizes to another dataset.
+
+The contribution is an empirical investigation of the failed hardness
+expectation under this recipe, distinguishing three-seed comparisons,
+single-seed follow-ups and artifact provenance. It is not a new encoder or
+a state-of-the-art claim.
+
+\section{The First Experiment: Expectation and Result}
+\subsection{What was expected, and why}
+The original comparison contains C0, the untouched encoder, and three
+fine-tuned conditions: C1 random, C2 BM25 lexical and C3 base-embedding
+semantic negatives. Encoder, triplet objective, positives and training budget
+are shared; the negative examples change. Each trained condition uses seeds
+13--15, while C0 is evaluated once. The full recipe is detailed in
+Section~\ref{sec:design}.
+
+Before interpreting results, distinguish two propositions: mining produces
+\emph{harder comparisons}, and harder comparisons produce \emph{better models}.
+The first is a manipulation check; the second is the hypothesis. The recorded
+specification considered:
+\begin{itemize}
+\item \textbf{Monotone benefit:} $F_1(\mathrm{C1})\leq F_1(\mathrm{C2})\leq
+F_1(\mathrm{C3})$, with all three exceeding C0.
+\item \textbf{Inverted-U alternative:} BM25 exceeds random, but semantic
+mining performs below BM25: hardness helps before becoming excessive.
+\item \textbf{Flat alternative:} observed differences remain within variability.
+\end{itemize}
+These qualitative orderings assign no numerical F1 targets. The rationale
+assumes valid, useful negatives; greater similarity guarantees neither.
+
+\subsection{What actually happened}
+\begin{table}[t]
+\caption{Initial experiment (C0--C3) and first filtering response (C4--C6).
+Trained conditions: three-seed mean and sample SD. C0: one evaluation.}
+\label{tab:original}\centering\footnotesize
+\begin{tabular}{llr}\toprule
+ID & Construction & Mean test F1 $\pm$ SD \\\midrule
+C0 & Untuned & \CZeroF{} \\
+C1 & Random & $0.7533\pm0.0073$ \\
+C2 & BM25 & $0.2542\pm0.0108$ \\
+C3 & Semantic & $0.2728\pm0.0136$ \\\midrule
+C4 & BM25 + token filter & $0.4208\pm0.0284$ \\
+C5 & Random + token filter & $0.7288\pm0.0029$ \\
+C6 & Semantic + token filter & $0.4688\pm0.0278$ \\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{../report/paper_draft_v1/original_results.pdf}
+\caption{The paper's starting result: harder mining does not deliver the
+anticipated benefit. (a) Original C0--C3 experiment; (b) the first token-filter
+response, ordered by the corresponding miner (C5/C4/C6). Error bars are sample
+SD over three training seeds, not confidence intervals; C0 has no estimated
+seed variance. Both panels share the same F1 scale and benchmark pairs.}
+\label{fig:original}\end{figure*}
+
+Random reaches F1 0.7533, while BM25 and semantic mining reach 0.2542 and
+0.2728 (Table~\ref{tab:original}, Fig.~\ref{fig:original}a). Their deficits
+relative to random are approximately 0.4991 and 0.4805 F1. BM25 is numerically
+below the untuned reference, and semantic is only slightly above it. Thus the
+monotone hypothesis and the stated inverted-U alternative are not supported:
+even lexical hard mining does not improve over random. The measured separation
+is large relative to the reported seed SD, although no significance test is
+claimed. The initial phenomenon requiring explanation is a broad failure of
+hard-mined negatives under this recipe, not simply that semantic mining is
+slightly too aggressive.
+
+We therefore retain this original result as the organizing question. The
+next sections distinguish the evidence that establishes hardness, the
+diagnostics suggesting harmful negative assignments, and the interventions
+that test those suggestions without assuming that one explanation is complete.
+
+\section{Background and Research Questions}
+GraphCodeBERT incorporates data flow during pretraining~\cite{graphcodebert}.
+Our adaptation uses its pretrained weights as a token-only, mean-pooled
+encoder; it does not supply an explicit data-flow graph or reproduce the
+official supervised clone classifier~\cite{official}. CodeXGLUE provides the
+benchmark context~\cite{codexglue}. Consequently, published classifier results
+are contextual references, not directly reproduced baselines in this study.
+
+False negatives and the tension between negative hardness and label validity
+are established issues in contrastive learning. Debiased contrastive learning
+addresses same-class samples used as negatives~\cite{debiased}; hard-negative
+sampling explicitly studies the choice of difficult comparisons~\cite{hard}.
+Those works motivate separating candidate difficulty from correctness here;
+our Java experiments do not reproduce their objectives or establish that their
+results transfer unchanged. Unseen-functionality evaluation further motivates
+checking whether benchmark rankings survive a different generalization
+target~\cite{unseen}.
+
+We organize the investigation around three questions:
+\begin{itemize}
+\item \textbf{RQ1:} Do harder negatives improve benchmark and unseen-functionality performance under the fixed recipe?
+\item \textbf{RQ2:} What evidence supports candidate validity and corruption as explanations of the initial failure?
+\item \textbf{RQ3:} Can filtering mitigate that failure, and how do different evaluation contexts qualify the explanation?
+\end{itemize}
+Table~\ref{tab:chain} makes each experiment's role explicit. The order is
+explanatory; these experiments were conducted as follow-ups, not all registered
+together before the initial outcomes were observed.
+
+\begin{table*}[t]
+\caption{Evidence chain. A transition identifies the uncertainty addressed next; it does not imply that the preceding experiment isolated a mechanism.}
+\label{tab:chain}\centering\footnotesize
+\begin{tabular}{p{.17\textwidth}p{.35\textwidth}p{.39\textwidth}}
+\toprule
+Experiment & Purpose & Boundary and connection to the next experiment \\
+\midrule
+Original C0--C3; first filter response & Test the expected benefit of harder negatives (RQ1). & The failed expectation motivates diagnosis, then eligibility restrictions. \\
+Original functionality holdout & Test whether the strategy ranking persists on unseen functionality (RQ1). & Separate fine-tuning and pair construction qualify the benchmark result. \\
+Labelled-only, three seeds & Test candidate validity as an explanation (RQ2). & Difficulty also changes; inject clones into matched controls next. \\
+Controlled injection, seed 13 & Test a fixed 0/10/20/40\% corruption ladder (RQ2). & Does not identify the original cause or a useful rejection rule. \\
+Overlap/skip grid, seed 13 & Measure sensitivity to a practical filter (RQ3). & Settings alter composition and padding; test different evaluation contexts. \\
+Java250 & Check the explanation on problem-disjoint whole programs. & Different labels/prevalence prevent raw cross-dataset F1 comparisons. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Shared Experimental Design}
+\label{sec:design}
+\subsection{Encoder, objective and target-model budget}
+We use \texttt{microsoft/graphcodebert-base}, pinned to revision
+\texttt{2b0488a7bb0eefc7041f1bb2}\allowbreak\texttt{cad1ab26b0da269d}. A mask-aware mean of
+token representations is L2-normalized to a 768-dimensional vector $f(x)$.
+For anchor $a$, positive $p$ and negative $n$, training minimizes
+\begin{equation}
+\mathcal{L}(a,p,n)=\max(0,0.1+s(a,n)-s(a,p)),
+\end{equation}
+where $s(x,y)=f(x)^\top f(y)$. The benchmark target-model recipe fixes 1,600
+anchor--positive pairs, 20 negatives per anchor, 32,000 triplets, one epoch,
+batch size eight, and maximum sequence length 512. AdamW uses learning rate
+$2\times10^{-5}$, weight decay 0.01, 100 warmup steps and gradient clipping
+at 1.0. Training uses T4 fp16 without gradient checkpointing. The original
+training, pooling and settings implementations are retained.
+
+\subsection{Benchmark and candidate construction}
+The Java benchmark has 9,126 source rows representing 8,063 unique texts,
+901,028 training pairs, and 415,416 pairs each for validation and test.
+Test contains 56,820 labelled positives (13.68\%). These released labels
+define the benchmark target, not proof of semantic equivalence. Original
+mining excludes known training clones and uses training-fragment candidates
+with test-fragment IDs excluded; the resulting negative corpus has 6,451 IDs.
+Anchor/positive fragment overlap across the historical splits remains and
+limits claims of leakage-free generalization.
+
+BM25 uses lexical ranking and semantic mining uses the untouched base
+encoder's frozen corpus embeddings; its name does not certify semantic
+equivalence or functional hardness. In the original-pool sweep,
+top-400 ranked supplies are fixed for each miner. Candidate rejection
+can require corpus-order top-up; we report it rather than equating the name
+of the ranker with the entire negative distribution. Labelled-only mining
+instead requires an explicit symmetric training label of zero and excludes
+known-positive conflicts. An absent relationship is not treated as a verified
+non-clone in that experiment.
+
+\subsection{Evaluation and evidence units}
+A pair is classified as a clone when $s(a,b)\geq\tau$. Thresholds are selected
+on validation and frozen for test. Follow-ups maximize validation F1 at
+distinct score-group boundaries, selecting the largest threshold on ties;
+saved predictions retain full-precision thresholds. F1 is
+$2TP/(2TP+FP+FN)$. Cosine scores are not calibrated clone probabilities. An all-negative classifier
+has F1 zero; an all-positive classifier has F1 $2\pi/(1+\pi)$, approximately
+0.2406 on the benchmark and 0.6667 on balanced Java250 pairs.
+
+Seeds 13--15 support mean and sample SD in the original trained conditions,
+labelled-only comparison and functionality holdout. The grid, corruption
+ladder and Java250 pilot use seed 13 only. Their differences are descriptive,
+not training-variance estimates or significance tests. The historical
+split-level metric called MAP@R ranks all pairs and is not query-averaged
+retrieval MAP@R; we center F1 here to avoid conflating these tasks.
+
+\subsection{Qualitative representation probes}
+The fresh UMAP comparisons use saved seed-13 checkpoints with CPU float32
+inference, the same 512-token limit, mean pooling and L2 normalization.
+Each checkpoint is projected independently using UMAP 0.5.6 with cosine
+distance, 15 neighbors, minimum distance 0.1 and random state 20260928.
+Samples are fixed before inspecting the new maps; all strategies in each
+selected comparison are shown. Benchmark original and labelled-only models
+share a reconstructed s$'$ probe of 23 functionalities with 18 snippets each.
+Java250 models instead share 128 native programs: 16 from each of four training
+and four test problems. These illustrative probes do not define evaluation
+pairs, select thresholds or replace test F1. Cached vectors, coordinates,
+fragment order and checkpoint hashes are retained and verified.
+
+\section{Investigating Why the First Experiment Failed}
+\subsection{Hardness was present; useful discrimination did not follow}
+The recorded pre-fine-tuning hardness probe, over 1,000 anchors, places median
+negative similarity at corpus percentiles 50.1 for random, 91.9 for BM25 and
+99.8 for semantic mining (Fig.~\ref{fig:diagnostics}a). This historical probe
+is not a fresh remeasurement of all final training triplets, but it shows that
+the intended hardness contrast existed in the recorded diagnostic. An initial
+absolute-cosine-margin gate failed; its operationalization was changed before
+training to a scale-aware standardized-gap rule, not after observing F1. Harder
+sampling therefore cannot be equated with better discrimination.
+
+Original test predictions show a more specific symptom
+(Fig.~\ref{fig:diagnostics}b). Although actual clone prevalence is 13.68\%,
+BM25 predicts 48.1--87.3\% of pairs as clones and semantic predicts
+33.6--42.7\%; random predicts about 14.2--14.5\%. This overprediction is
+consistent with poor separation at validation-selected thresholds, rather
+than all-negative prediction. Near-one thresholds in some mined models are
+score-concentration diagnostics, not proof that every prediction is identical.
+The weak all-positive F1 reference is 0.2406; the low mined-model F1 values
+must be read against that class-imbalance baseline.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{../report/paper_draft_v1/original_diagnostics.pdf}
+\caption{Diagnosing the original result without claiming a single proven cause.
+(a) Recorded historical hardness probe, 1,000 anchors: higher percentile means
+more similar candidates. (b) Original C0--C3 prediction fractions, seeds 13--15
+for trained models; points are runs, lines show their range, and the dashed
+line is actual clone prevalence. (c) Sampled-negative AI-review rates with
+95\% Wilson intervals, 50 pairs per condition; historical C2/C3 and amended
+C4--C6 reviews differ in rubric/provenance. These panels are distinct diagnostics,
+not an estimate of a causal hardness--contamination relationship.}
+\label{fig:diagnostics}\end{figure*}
+
+\subsection{Across seeds: similar weak F1 can hide different decisions}
+Figure~\ref{fig:seed-behavior} replays original C1--C3 saved predictions for
+seeds 13--15. C2 seed13 has 51,123 true positives and 311,480 false positives;
+seed15 has 34,028 and 165,655. Precision changes from 0.1410 to 0.1704 while
+recall falls from 0.8997 to 0.5989, but F1 changes only from 0.2438 to 0.2653.
+The weak, relatively close F1 values therefore do not imply similar
+classifiers: different precision--recall tradeoffs can produce similar F1.
+C1 is markedly steadier on these observed endpoints. Frozen NPZ replay gives
+two more false positives for C2 seed15 than legacy JSON; the discrepancy is
+retained and does not explain the large cross-seed differences.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{../report/paper_draft_v1/seed_behavior.pdf}
+\caption{Original seed behavior, replayed from pinned predictions. Top:
+stacked TP/FN/FP/TN counts on the same 415,416 test pairs. Bottom: precision,
+recall and F1. Class supports are fixed; changing counts reflect different
+decisions, not different test-set sizes. Similar F1 can conceal large changes
+in operating behavior.}
+\label{fig:seed-behavior}\end{figure*}
+
+Score concentration supplies another diagnostic, not a complete mechanism.
+In C2 seed13, 413,595/415,416 scores lie within $10^{-6}$ of the saved
+threshold. Moving only that threshold upward by one representable float32
+value changes 117,527 decisions (28.29\%; Fig.~\ref{fig:threshold-sensitivity}).
+C2 seed14 and all three C3 runs also show sensitivity, unlike C1. This is
+a counterfactual numerical check: no scores or source thresholds are modified,
+and no test threshold is selected. It does not prove that rounding caused
+the observed seed differences. C2 seed15 has broadly spread scores and
+negligible one-step sensitivity yet remains poor, so numerical saturation
+cannot explain the entire hard-mining failure. The evidence supports weak
+discrimination and unstable decision behavior in several runs; representation
+collapse or a particular optimization failure would require further measurements.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{../report/paper_draft_v1/threshold_sensitivity.pdf}
+\caption{Numerical decision sensitivity of original runs. (a) Test scores
+within $10^{-6}$ of each saved threshold. (b) Decisions changed by increasing
+that threshold by one float32 representable value, with scores fixed. This
+diagnostic is not a validation-selected replacement threshold or a measure
+of uncertainty. C2 seed15 is an important unsaturated but poorly performing
+counterexample.}
+\label{fig:threshold-sensitivity}\end{figure*}
+
+\subsection{A plausible reason: contradictory negatives, with competing explanations}
+If a mined candidate is actually a clone, the triplet objective pushes its
+representation away from an anchor it should resemble. More similar mined
+candidates can therefore provide a stronger contradictory signal rather than
+a useful boundary. This is a mechanism hypothesis for the original failure,
+not an inference established by low F1 alone. Excessive difficulty, limited
+triplet training, score concentration, candidate diversity and historical
+split overlap remain competing or interacting explanations.
+
+The historical AI review judged 21/50 BM25 negatives (42\%) and 15/50 semantic
+negatives (30\%) to be clones, with one unsure semantic case. These observations
+make candidate validity a concrete concern (Fig.~\ref{fig:diagnostics}c), but
+do not establish a monotone relation between hardness, contamination and F1:
+the semantic probe is harder while its reviewed-clone point rate is lower.
+
+\subsection{The first response: token filtering only partly repairs the result}
+The historical ``bouncer'' rejects anchor--candidate token-set Jaccard overlap
+at least 0.40 and skips the first ten surviving ranked candidates. It does
+not compare against the positive snippet. BM25 improves to 0.4208 and semantic
+to 0.4688 (Fig.~\ref{fig:original}b), but both remain below random. Filtered
+random falls slightly to 0.7288. The result supports investigating the
+acceptance rule, but not a claim that filtering has isolated clone removal:
+it also changes difficulty, diversity and replacement frequency.
+
+Audits motivated the label-quality question but cannot resolve it. The
+filtered-condition AI review found 6/50, 0/50 and 11/50 clone judgments for
+C4, C5 and C6, with two, zero and one unsure cases respectively. These are
+sampled-negative review rates, not test false-negative rates. At 0/50 the
+95\% Wilson upper bound is about 7.1\%, so zero observed clones does not
+establish a clean population. A separate 30-pair comparison with one human
+yielded 29/30 agreement and Cohen's $\kappa=0.786$. It calibrates one
+study-aware AI reviewer against one human, not all earlier labels or four
+independent reviewers. Independence timing was participant-attested. The
+review rubric evolved after initial outcomes; earlier key-mismatched audit
+labels were voided. These qualifications motivate a training intervention
+rather than treating the audit as ground truth for a causal explanation.
+
+\subsection{Does the original ranking survive unseen functionality?}
+The original research question also concerns generalization, not just the
+benchmark ranking. A separate 4,600-pair corpus spans 23 functionalities, with
+IDs $\{10,13,14\}$ held out and thresholds chosen on seen validation.
+Models are fine-tuned separately on its seen training slice, with negatives
+mined there and a 16,000-triplet cap shared across conditions. They are not
+the benchmark checkpoints transferred to new code; C0 remains untuned.
+Figure~\ref{fig:original-unseen} shows the original strategy comparison under
+this target. Motivated by unseen-functionality work~\cite{unseen}, the study
+anticipated deterioration on new functionality, while asking whether the
+negative strategy changes its magnitude. This is not a prediction that our
+protocol must reproduce another study's numerical drop.
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{../report/paper_draft_v1/original_generalisation.pdf}
+\caption{Original study's functionality-held-out comparison, kept distinct
+from the benchmark. Error bars: three-seed sample SD; C0 evaluated once.
+Seen is the threshold-selection validation slice, unseen is the held-out test;
+their difference is not an independent seen-test generalization gap.}
+\label{fig:original-unseen}\end{figure}
+Unseen means are 0.7031 for random, 0.6674 for BM25 and 0.7057 for semantic;
+filtered random reaches 0.7244, while the untuned reference is 0.6934.
+Semantic therefore numerically exceeds random and the reference on this
+endpoint, despite its weak benchmark result. Nearby means do not establish
+superiority, and all three semantic thresholds are near one. BM25's small
+seen--unseen gap also accompanies lower absolute performance, rather than
+demonstrating stronger generalization. Only one functionality split was
+tested, and prevalence/pair construction differ from the benchmark.
+The original result is consequently a context-dependent failure, not evidence
+that mined negatives universally fail. This motivates the following tests
+of candidate validity and corruption within the benchmark recipe.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{../report/paper_draft_v1/historical_sprime_umap.pdf}
+\caption{Historical UMAP visualization of the seven original s$'$ conditions:
+C0 is untuned; C1--C6 use seed13 s$'$ checkpoints. Colors identify functionality;
+stars mark held-out IDs 10, 13 and 14. The existing raster is re-laid out for
+legibility with point positions retained, and its displayed checkpoint
+fingerprints match released metadata. Raw historical coordinates/sample IDs
+are unavailable locally. These are independently projected illustrative
+panels, not quantitative evidence or the benchmark checkpoints.}
+\label{fig:sprime-umap}\end{figure*}
+Figure~\ref{fig:sprime-umap} retains the original qualitative embedding
+visualization alongside the functionality results. Its s$'$ models differ
+from the benchmark models in the score-sensitivity diagnosis. Two-dimensional
+UMAP cluster separation cannot establish better clone detection, diagnose
+representation collapse, or explain benchmark C2/C3 by itself. Distances,
+orientation and scale across independently fitted panels are not directly
+comparable; even a tightly concentrated high-dimensional cloud can be spread
+out by projection. The historical figure shown here is retained as the
+original s$'$ reference, not relabelled as a newly regenerated result.
+The fresh eligibility comparison below uses a common s$'$ transfer probe
+for different benchmark-trained checkpoints; Java250 is visualized separately
+on native programs. This keeps each representation comparison tied to its
+experimental question rather than expanding the paper to every saved model.
+
+\section{Follow-up Tests of the Original Failure}
+\subsection{Require explicit non-clone eligibility}
+The labelled-only experiment retains the original anchor stream and budget
+while limiting negatives to explicit training-label-zero partners. All
+1,600 anchors have at least 20 such eligible partners; the minimum pool size
+is 68. The same random, lexical and base-semantic selection strategies now
+operate within these pools.
+\begin{table*}[t]
+\caption{Labelled-only comparison: complete recovered model artifacts, seeds 13--15. SD is between training seeds; values are derived from recorded four-decimal F1.}
+\label{tab:labelled}\centering\small
+\input{../report/paper_draft_v1/labelled.tex}
+\end{table*}
+
+Table~\ref{tab:labelled} shows that the large original separation narrows:
+random and semantic mean F1 differ by approximately 0.0004, while BM25 is
+lower by approximately 0.01. This addresses RQ2 as a sensitivity result:
+the apparent disadvantage of hard mining is not stable across eligibility
+regimes. It does not show that filtering out hidden clones accounts for
+the entire gain. Restricting eligibility also changes similarity, diversity
+and which regions of the candidate population are represented. The original
+hardness-separation gate was not satisfied by this labelled comparison and
+must not be represented as passed.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{../report/paper_draft_v1/eligibility_umap.pdf}
+\caption{Qualitative counterpart to the eligibility intervention: original
+benchmark-trained models (top) and labelled-only models (bottom), with Random,
+BM25 and Semantic columns; all trained models use seed 13. Every panel contains
+the same 414 s$'$ snippets, colored by functionality. Stars mark original s$'$
+holdout groups 10, 13 and 14; these inputs are not guaranteed unseen to the
+benchmark-trained models. Checkpoints differ from the historical s$'$ models
+in Fig.~\ref{fig:sprime-umap}. Fixed reducer settings and independently fitted
+panels provide an illustration, not a shared coordinate system or causal test.}
+\label{fig:eligibility-umap}\end{figure*}
+Figure~\ref{fig:eligibility-umap} asks whether the eligibility change also
+has a visible representation-level counterpart on fixed inputs. The
+labelled-only BM25 and semantic panels show more localized same-functionality
+groups than their original-pool counterparts on this probe. This visual
+contrast accompanies the narrower F1 gap in Table~\ref{tab:labelled}, but
+does not establish which candidate-property change caused the improvement.
+It also does not measure unseen-functionality accuracy for these checkpoints.
+A matched corruption experiment is needed
+to ask whether explicitly wrong negative assignments are harmful at all
+under the same target-model recipe.
+
+\section{Testing the Proposed Explanation: Controlled Clone Injection}
+We construct random, BM25 and semantic clean-negative controls from explicit
+label-zero pools, then overwrite 0, 2, 4 or 8 of each anchor's 20 negative slots
+with distinct known training-label-one partners. These correspond to
+0\%, 10\%, 20\% and 40\% injection, or 0/3,200/6,400/12,800 slots per run.
+Injected partners exclude self, the paired positive, test candidates and
+label conflicts. No AI judgments or inferred clone transitivity define the
+injected labels.
+
+The clone draw and slot order are fixed, nested across doses and shared
+across strategies. Seven original anchors lacked sufficient eligible clone
+partners and were deterministically replaced before outcomes, leaving a
+common 1,600-anchor cohort across this experiment. Therefore its fresh 0\%
+controls are essential: historical labelled-only models are not matched
+controls for this revised cohort. One previously completed random 0\% run
+was adopted only after byte-identical shared inputs and triplets were proven;
+it was not relabelled as new training.
+
+\begin{table}[t]
+\caption{Controlled injection: test F1, seed 13, one fixed corruption draw.}
+\label{tab:dose}\centering\footnotesize
+\input{../report/paper_draft_v1/contamination.tex}
+\end{table}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{../report/paper_draft_v1/contamination.pdf}
+\caption{Specified corruption procedure degrades all three strategies. Lines connect observed doses; no uncertainty bands or interpolation model are estimated.}
+\label{fig:dose}\end{figure}
+
+All three strategies decline monotonically (Table~\ref{tab:dose} and
+Fig.~\ref{fig:dose}). From 0\% to 40\%, F1 drops by about 0.2331 for random,
+0.2147 for BM25 and 0.2048 for semantic selection. This establishes harm
+under this particular label-based intervention and seed. Semantic has the
+smallest observed endpoint drop, but one seed and one corruption realization
+do not establish generally superior robustness or equal strategy sensitivity.
+
+Crucially, the procedure is not a reconstruction of the original miners'
+false negatives. Injected known clones need not resemble naturally selected,
+unlabelled clones, and substitution also changes similarity/difficulty.
+Thus the ladder answers RQ2 without supplying the missing causal explanation
+for the original BM25/semantic collapse. It motivates avoiding harmful
+negatives, but does not identify a practical acceptance rule. We next test
+the rule already used in the original experiment.
+
+\section{RQ3: Filtering and Evaluation Context}
+\subsection{A full overlap/skip grid}
+We cross Jaccard cutoffs 0.30, 0.40 and 0.50 with head skips 0, 10 and 20 for
+each strategy: 27 seed-13 runs. A lower cutoff is stricter because candidates
+at or above it are rejected. Skipping removes an ordinal prefix after
+filtering; it is not a percentage of examples or a contamination dose.
+Supplies, anchors and target-model training budget remain fixed. Legacy
+corpus-order padding respects the overlap cutoff but may reintroduce skipped
+heads, which limits interpretation of the skip factor.
+
+All validation results are collected before each strategy's winner is locked;
+test scores are then summarized. Table~\ref{tab:winners} reports those
+winners, not the largest observed test score. For example, random 0.30/10
+achieves test F1 0.7645 but does not replace the validation-selected 0.50/0
+setting. Fig.~\ref{fig:grid} displays the entire grid to expose sensitivity
+rather than reporting only favorable settings.
+\begin{table}[t]
+\caption{Validation-selected filter settings; one seed per configuration.}
+\label{tab:winners}\centering\footnotesize
+\input{../report/paper_draft_v1/winners.tex}
+\end{table}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{../report/paper_draft_v1/filter_grid.pdf}
+\caption{Test F1 across all 27 settings. Orange outlines identify validation-selected settings. Common 0--1 scale; these panels are descriptive after the selection lock.}
+\label{fig:grid}\end{figure*}
+
+Random wins all nine matched settings in this grid. Stricter overlap
+filtering improves both hard-mined strategies at each tested skip value,
+whereas greater skipping is not consistently beneficial. Selected BM25 and
+semantic runs use 4,991/32,000 (15.6\%) and 4,090/32,000 (12.8\%) top-up
+triplets, respectively. Improvements consequently describe the whole
+acceptance-and-replacement procedure, not overlap rejection alone. Rejection
+shares are not contamination estimates. These results answer the operational
+part of RQ3 while leaving open whether the ranking persists under another
+generalization target.
+
+\subsection{Java250: a different problem-labelled task}
+The original functionality holdout already qualified the benchmark ranking
+(Fig.~\ref{fig:original-unseen}). We now test another dataset with explicit
+problem identities rather than assuming that the explanation transfers.
+CodeNet supports code similarity and classification research~\cite{codenet}.
+The Java250 archive contains 75,000 programs over 250 problems. We remove
+three normalized-text duplicates and 922 programs in cross-problem groups
+with identical truncated encoder inputs, retaining 74,075 programs. Problems
+are disjoint across train/validation/test (125/62/63), with 37,021/18,385/18,669
+programs. A separate fixed split seed defines this partition; training uses
+seed 13. Balanced validation and test sets each contain 20,000 frozen pairs.
+Same-problem pairs are positive and different-problem pairs negative.
+These are task labels, not proof of method-level semantic equivalence.
+
+\begin{table}[t]
+\caption{Java250 problem-disjoint pilot; seed 13, balanced test pairs.}
+\label{tab:java}\centering\footnotesize
+\input{../report/paper_draft_v1/java250.tex}
+\end{table}
+Mining is training-only, using training-only BM25 statistics and fixed base
+embeddings; this differs from the original benchmark's full-corpus statistics.
+The triplet budget and target training recipe remain fixed. Truncation affects
+21.24\% of train, 16.99\% of validation and 21.76\% of test programs.
+Table~\ref{tab:java} shows random above BM25 and semantic. The untuned
+reference predicts almost all pairs positive and is near the balanced
+all-positive F1 baseline. Its absolute F1 is not evidence of strong discrimination.
+
+Java250 therefore qualifies the eligibility finding: explicit problem-based
+negative labels do not make the strategies interchangeable. Its Semantic
+checkpoint was recovered by a fresh run after an earlier transfer failure;
+the original observed 0.7669 was preserved separately, while Table~\ref{tab:java}
+uses the complete replacement at 0.8526. We do not average those attempts or
+count them as independent seeds. This recovery history also cautions against
+assuming same-seed execution guarantees identical results.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{../report/paper_draft_v1/java250_umap.pdf}
+\caption{Java250 native-program UMAPs for the untuned reference and Random,
+BM25 and Semantic seed-13 models. Each panel uses the same 128 programs from
+eight fixed problem groups (16 per group): four training problems shown as
+circles and four problem-disjoint test problems shown as stars. Colors identify
+problem IDs, not verified semantic-equivalence classes. Sampling and reducer
+settings are fixed, and all four models are shown. Independent projections
+are qualitative; this small probe does not rank models or estimate test F1.}
+\label{fig:java-umap}\end{figure*}
+Figure~\ref{fig:java-umap} complements the dataset-level check with a native
+problem-labelled probe, rather than transferring the s$'$ functionality
+colors to unrelated Java250 programs. Fine-tuned models form localized
+problem groups, while some starred groups remain close or mixed in the mined
+models. Such appearance can coexist with different pairwise F1 scores: the
+full frozen test pairs and validation-selected thresholds in
+Table~\ref{tab:java} remain the basis for the reported strategy ranking.
+
+\FloatBarrier
+\balance
+\section{Discussion: What the Evidence Explains}
+The first experiment remains the central result: the expected benefit of
+harder negatives failed, with both BM25 and semantic far below random.
+The diagnostics and follow-ups explain why that result should not become a
+universal recommendation against hard mining. The original comparison establishes a substantial gap;
+the labelled-only intervention shows that the gap depends strongly on the
+candidate regime. Controlled injection then demonstrates that wrong negative
+assignments can degrade every strategy under the fixed recipe, without
+identifying them as the sole source of the historical gap. The grid shows
+that filtering is a substantive component of construction, not a harmless
+preprocessing detail. Functionality holdout and Java250 prevent extending
+any one observed ranking into a universal rule. Each follow-up therefore
+tests part of the original explanation without introducing a new trained
+decision-maker into negative selection.
+
+This is not an additive causal decomposition: eligibility changes the
+population, substitution changes labels and similarity, and rejection changes
+replacement frequency. Report these construction choices, the candidate
+universe, treatment of absent labels, training budget and evaluation prevalence.
+Matched 0\% controls belong within each intervention cohort; raw cross-dataset
+F1 does not provide a shared scale of difficulty.
+
+\section{Validity, Reproducibility and Next Tests}
+\subsection{Boundaries of the present draft}
+Internal validity is limited by historical fragment overlap, imperfect
+benchmark labels, unequal candidate populations, a single corruption draw
+and single-seed follow-ups. F1 and seed SD do not constitute significance
+tests. External validity is limited to one encoder family, a short triplet
+recipe, one functionality holdout and one Java250 partition. Problem labels
+and whole programs introduce different constructs and truncation behavior.
+No supervised GraphCodeBERT classifier baseline or InfoNCE comparison has
+been reproduced, so the study does not establish whether its effects persist
+under those recipes.
+
+Construct validity also limits the audits: human--AI agreement does not
+establish population label accuracy. Token-overlap rejection is not a verified
+clone label, and its effect is mixed with changes in difficulty and replacement.
+
+Input/source freezes, run identifiers, manifests and checkpoint receipts
+are retained. Current tables and Matplotlib figures are generated from
+recorded metric JSON files; a companion evidence manifest hashes their
+sources. Historical benchmark summaries retain their published precision.
+Prediction replay previously exposed six legacy confusion-count differences
+despite rounded F1 agreement; a uniform cross-regime replay is still required
+before a final release. Complete weights support stronger verification than
+logged metrics; the Java250 replacement is reported with its recovery provenance.
+The six-seed historical extension and full confusion-matrix exports remain
+supplementary artifacts, not extra seeds for the newer interventions.
+
+\subsection{Experiments that would most strengthen the argument}
+Replay the original predictions and inspect positive/negative score
+distributions to characterize the failure before adding training. Independent
+corruption draws would test dependence on one injection set. Similarity-matched
+clone/non-clone substitutions could probe difficulty without controlling every
+semantic difference. Comparing semi-hard and nearest negatives within the same
+explicit non-clone pools would test excessive difficulty more directly.
+Classifier and one-factor training ablations remain proposed scope extensions.
+
+\section{Conclusion}
+The project began by expecting harder negatives to provide useful contrastive
+supervision, while allowing flat and inverted-U alternatives. The first Java
+benchmark instead found random F1 0.7533 versus BM25 0.2542 and semantic 0.2728:
+both hard-mined strategies failed to deliver the anticipated gain under the
+fixed GraphCodeBERT embedding and triplet-training recipe. Subsequent evidence
+investigates, rather than replaces, that result.
+Explicit non-clone eligibility substantially narrows the original strategy
+gap; specified clone injection degrades all three strategies; overlap and
+replacement choices alter results; and evaluation context changes the
+relative gaps. The combined evidence supports reporting and controlling
+eligibility, corruption, filtering and replacement alongside the ranker.
+It does not establish contamination as the sole historical cause, equal
+robustness across miners, or a universal best negative-selection strategy.
+
+\begin{thebibliography}{9}
+\bibitem{graphcodebert} D. Guo \emph{et al.}, ``GraphCodeBERT: Pre-training code representations with data flow,'' in \emph{Proc. ICLR}, 2021. [Online]. Available: \url{https://arxiv.org/abs/2009.08366}
+\bibitem{official} Microsoft, ``GraphCodeBERT clone detection: reference implementation.'' [Online]. Available: \url{https://github.com/microsoft/CodeBERT/tree/master/GraphCodeBERT/clonedetection}. Accessed: Nov. 29, 2026.
+\bibitem{codexglue} S. Lu \emph{et al.}, ``CodeXGLUE: A machine learning benchmark dataset for code understanding and generation,'' 2021, arXiv:2102.04664.
+\bibitem{debiased} C.-Y. Chuang, J. Robinson, Y.-C. Lin, A. Torralba, and S. Jegelka, ``Debiased contrastive learning,'' in \emph{Advances in Neural Information Processing Systems}, vol. 33, 2020. [Online]. Available: \url{https://arxiv.org/abs/2007.00224}
+\bibitem{hard} J. Robinson, C.-Y. Chuang, S. Sra, and S. Jegelka, ``Contrastive learning with hard negative samples,'' in \emph{Proc. ICLR}, 2021. [Online]. Available: \url{https://arxiv.org/abs/2010.04592}
+\bibitem{unseen} K. Kitsios, F. Sovrano, E. T. Barr, and A. Bacchelli, ``Detecting semantic clones of unseen functionality,'' in \emph{Proc. ASE}, 2025, doi: 10.1109/ASE63991.2025.00112.
+\bibitem{codenet} R. Puri \emph{et al.}, ``CodeNet: A large-scale AI for code dataset for learning a diversity of coding tasks,'' 2021, arXiv:2105.12655. [Online]. Available: \url{https://github.com/IBM/Project_CodeNet}
+\end{thebibliography}
+\end{document}

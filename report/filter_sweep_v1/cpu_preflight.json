@@ -1,0 +1,34 @@
+{
+  "experiment": "filter-sweep-v1",
+  "date": "2026-11-19",
+  "cpu_gate": "pass",
+  "configs": 27,
+  "triplets_verified": 864000,
+  "training_seeds": [
+    13
+  ],
+  "focused_tests_passed": 52,
+  "freeze_sha256": "ed8dcf9c6b6d8b55e1be56f665df9d0fa9b311e3a2f0e5b42633888677d1a36e",
+  "historical_reproduction": {
+    "random": {
+      "old_slot": "C5",
+      "triples_byte_identical": true
+    },
+    "bm25": {
+      "old_slot": "C4",
+      "triples_byte_identical": true
+    },
+    "semantic": {
+      "old_slot": "C6",
+      "triples_byte_identical": false
+    }
+  },
+  "semantic_difference": {
+    "different_rows": 93,
+    "total_rows": 32000,
+    "anchors": 47,
+    "anchors_changed_negative_membership": 1,
+    "maximum_current_matvec_cosine_gap_for_different_rows": 0.0,
+    "interpretation": "All differing rows exchange candidates tied under the current cosine computation. Preserve as fresh frozen supplies, not byte-identical historical C6 reproduction."
+  }
+}
