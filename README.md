@@ -1,6 +1,11 @@
 # Java code clone detection — BigCloneBench / GraphCodeBERT
 
-**Current work (30 November 2026):** the expanded
+**Current results (2 December 2026):** all 30 new contamination and Java250
+training runs are verified. Three-seed results, the recovered Semantic
+meaning-filter result, and the paused replay status are in the
+[seed-extension report](report/paper_replay_v1/README.md).
+
+**Working manuscript (30 November 2026 snapshot):** the expanded
 [12-page IEEE working paper](paper/compiled/negative_construction_draft.pdf)
 investigates the original hard-negative failure through labelled-only mining,
 controlled clone injection, the 27-setting filter sweep and Java250.
@@ -47,6 +52,7 @@ work without modifying the original artifacts.
 | Phase 5 release and verification evidence | [artifacts/releases/phase5/](artifacts/releases/phase5/) |
 | Phase 6 source/release ZIPs and demo evidence | [artifacts/releases/phase6/](artifacts/releases/phase6/) |
 | Final numerical tables | [report/final/tables.md](report/final/tables.md) |
+| New three-seed contamination and Java250 results | [report/paper_replay_v1/](report/paper_replay_v1/README.md) |
 
 See [the output index](output/README.md) and
 [the relocation manifest](report/output_relocation.json) for the byte-preserving

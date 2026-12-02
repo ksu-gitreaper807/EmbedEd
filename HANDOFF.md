@@ -1,5 +1,96 @@
 # EmbedEd — current handoff
 
+## Completed training and paused replay — 2 December 2026
+
+- The priority campaign finished with 30/30 verified backups and released all
+  three Colab runtimes. See the [three-seed results and run metrics](report/paper_replay_v1/README.md).
+- The Semantic meaning-filter replacement completed at test F1 0.8581. Its
+  cleaned replay bundle and matching checkpoint were verified. The original
+  BM25 result and prior interrupted Semantic attempts are preserved.
+- Replay is stopped at 0/122. It still needs access to all 119 checkpoints.
+  Hugging Face preflight verified 67 existing checkpoints. The owner paused
+  the 52-file mirror batch and will explicitly request its restart.
+- The priority controller uses A100 40 GB → L4 → T4, with a 10-minute retry
+  after a failed allocation cycle. A ready lane with an empty queue can claim
+  an unstarted run from another lane. Checkpoint weights can remain on
+  Hugging Face after size and SHA-256 verification.
+- No campaign sleep inhibitor is held. The manuscript PDF and source package
+  are the 30 November snapshot. Use the report for the December results.
+
+The December 1 entries below document the earlier run setup and allocation changes.
+
+## GPU selection at verified run boundaries — 1 December 2026
+
+Owner ordered A100 40 GB, then L4, then T4 for every run. A group already
+on a verified A100 keeps that session. Other groups ask for a better GPU
+after backing up the current run and retain a usable L4/T4 until a better
+assignment is verified. If no runtime exists, try all three in order.
+Groups 1 and 2 controllers were reattached with the new policy. Group 3
+already has an A100 and continues on it. The previous one-time upgrade
+directives have been superseded by the per-run policy.
+
+## Twelve-hour target — 1 December 2026
+
+After repeated Colab A100 503 errors, the owner requested faster-than-T4
+training and a twelve-hour deadline. Priority controller requests three
+L4 runtimes with ten distinct jobs per runtime. It uses the frozen bundle
+and reports each runtime in the aggregate campaign status and terminal.
+Colab still has to grant the allocations. At 1.94 units/hour per L4,
+three runtimes for twelve hours would cost about 70 compute units. This
+is a planning estimate based on reported rates and the 114.64 unit balance.
+The controller reports actual timing and GPU separately for each run.
+Latest allocation order: request L4 first and use T4 if Colab refuses the
+L4 and has not created a runtime. Groups 2 and 3 reached that fallback
+after their L4 requests failed. Keep the active L4 in group 1.
+
+## Priority training expanded — 1 December 2026
+
+Owner restored screenshot task 2 and prioritized it above weight replay.
+The live read-only Konsole window is titled EmbedEd Colab progress and runs
+`tmp/embeded_progress.py`. The new campaign is
+`scripts/run_paper_extra_seeds.py` with local results and live status under
+`embeded/artifacts/paper_extra_seeds_v1`. It trains Java250 C1–C3 at seeds
+14/15 (6) and the three contamination methods at doses 0/10/20/40% at seeds
+14/15 (24). The original inputs, mining seed, split and single contamination
+draw stay fixed. Seed 13 baselines remain the prior T4 runs. Runtime records
+identify GPU/software for every new run, so hardware differences are visible.
+
+The Semantic replacement is already training on T4. Extra seeds get the
+next allocation after it releases, then all 122 weight replays follow the
+priority training backups. The owner removed the 50-unit switch for the
+priority campaign. It requests a standard A100 and verifies 40 GB of GPU
+memory before uploading inputs. A mismatched runtime is released.
+Colab allocation and account limits still apply. Last preflight balance 115.88 units.
+The owner authorized checkpoint upload to Kusshal/Embed. New priority models
+are mirrored by SHA-256 on Hugging Face directly from Colab when credentials
+are available. Local retrieval uses the immutable commit and verifies the
+checkpoint against the backup manifest. Colab chunk transfer remains the
+fallback. Semantic attempt v2 lost its runtime at 352 of 475.6 MiB. All 11
+local chunks were hash-verified, and there is no complete matching local copy.
+Planning estimate 10–18 hours on one A100 for 30 runs including evaluation
+and backups, based on 39–45 minutes of prior T4 training per run and assumed
+2–3x training speedup. Measure actual time and unit rate at launch.
+The active-controller status is authoritative; launch is not completion.
+
+## Active recovery + full weights replay — 1 December 2026
+
+Owner requested screenshot tasks1 and3, explicitly no task2/new seeds14–15.
+Replacement Semantic meaning-filter seed13 is running on Colab T4 under
+embeded/artifacts/meaning_filter_semantic13_recovery_v2; controller115728,
+inhibitor115697. Original BM25 backup adopted, previous two lost Semantic
+observations retained separately. Paper still excludes the meaning filter.
+Local GPU module unloaded; owner explicitly said use Colab for replay.
+Observed account115.99 compute units, active T4 rate1.24/hour. Owner says use
+faster GPU if above50: replay controller rechecks balance, requests A100 if>50,
+otherwise T4; no extra allocation until full recovery backup/runtime release.
+Replay scripts/replay_paper_campaign.py freezes92 jobs over7 experiment
+families, including original and s-prime seeds13–15, labelled9, grid27,
+contamination12, Java2504 and meaning2. Existing seeds replayed, no new seeds.
+Status/artifacts under embeded/artifacts/paper_replay_v1. Details in
+report/paper_replay_v1/README.md. Do not claim completion from launch.
+Use saved thresholds and original pair order, never overwrite paper scores;
+report numerical/decision drift explicitly on A100/software differences.
+
 ## Completed UMAPs integrated into paper — 29 November 2026
 
 Updated paper/negative_construction_draft.tex: preserved original historical

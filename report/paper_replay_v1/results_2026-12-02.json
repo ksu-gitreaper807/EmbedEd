@@ -1,0 +1,1137 @@
+{
+  "as_of_ist": "2026-12-02",
+  "metric": "test F1 at a validation-selected threshold",
+  "priority_verified_runs": 30,
+  "prediction_replays_completed": 0,
+  "prediction_replays_planned": 122,
+  "aggregates": {
+    "bm25_noise00": {
+      "scores": {
+        "13": 0.8948,
+        "14": 0.8797,
+        "15": 0.8828
+      },
+      "mean": 0.8857666666666667,
+      "sample_sd": 0.007975169799655263
+    },
+    "bm25_noise10": {
+      "scores": {
+        "13": 0.8461,
+        "14": 0.8767,
+        "15": 0.8578
+      },
+      "mean": 0.8602,
+      "sample_sd": 0.01544053107894936
+    },
+    "bm25_noise20": {
+      "scores": {
+        "13": 0.8165,
+        "14": 0.7992,
+        "15": 0.8027
+      },
+      "mean": 0.8061333333333334,
+      "sample_sd": 0.009146766277397347
+    },
+    "bm25_noise40": {
+      "scores": {
+        "13": 0.6801,
+        "14": 0.6801,
+        "15": 0.6107
+      },
+      "mean": 0.6569666666666667,
+      "sample_sd": 0.040068108681760035
+    },
+    "java250_C1": {
+      "scores": {
+        "13": 0.9175,
+        "14": 0.9205,
+        "15": 0.9199
+      },
+      "mean": 0.9193,
+      "sample_sd": 0.0015874507866387682
+    },
+    "java250_C2": {
+      "scores": {
+        "13": 0.9067,
+        "14": 0.8957,
+        "15": 0.8973
+      },
+      "mean": 0.8999,
+      "sample_sd": 0.005943063183241407
+    },
+    "java250_C3": {
+      "scores": {
+        "13": 0.8526,
+        "14": 0.6719,
+        "15": 0.6723
+      },
+      "mean": 0.7322666666666667,
+      "sample_sd": 0.10421191550553771
+    },
+    "random_noise00": {
+      "scores": {
+        "13": 0.9025,
+        "14": 0.8944,
+        "15": 0.8977
+      },
+      "mean": 0.8982,
+      "sample_sd": 0.004073082370883253
+    },
+    "random_noise10": {
+      "scores": {
+        "13": 0.8593,
+        "14": 0.8755,
+        "15": 0.8714
+      },
+      "mean": 0.8687333333333332,
+      "sample_sd": 0.008422786553945984
+    },
+    "random_noise20": {
+      "scores": {
+        "13": 0.8085,
+        "14": 0.7997,
+        "15": 0.771
+      },
+      "mean": 0.7930666666666667,
+      "sample_sd": 0.019610286416402303
+    },
+    "random_noise40": {
+      "scores": {
+        "13": 0.6694,
+        "14": 0.6782,
+        "15": 0.6616
+      },
+      "mean": 0.6697333333333333,
+      "sample_sd": 0.008305018563093873
+    },
+    "semantic_noise00": {
+      "scores": {
+        "13": 0.9023,
+        "14": 0.9026,
+        "15": 0.9001
+      },
+      "mean": 0.9016666666666666,
+      "sample_sd": 0.0013650396819628618
+    },
+    "semantic_noise10": {
+      "scores": {
+        "13": 0.8827,
+        "14": 0.873,
+        "15": 0.8744
+      },
+      "mean": 0.8767,
+      "sample_sd": 0.005243090691567365
+    },
+    "semantic_noise20": {
+      "scores": {
+        "13": 0.8385,
+        "14": 0.828,
+        "15": 0.8207
+      },
+      "mean": 0.8290666666666666,
+      "sample_sd": 0.00894781165052851
+    },
+    "semantic_noise40": {
+      "scores": {
+        "13": 0.6975,
+        "14": 0.681,
+        "15": 0.6938
+      },
+      "mean": 0.6907666666666666,
+      "sample_sd": 0.008658136828055609
+    }
+  },
+  "new_runs": [
+    {
+      "id": "bm25_noise00_seed14",
+      "seed": 14,
+      "gpu": "Tesla T4",
+      "manifest_sha256": "be85693f14e9cd0d1c0434794a4757ba20f20e07a351a9f1ed73dc46a5dcd01e",
+      "threshold": 0.7322811484336853,
+      "valid": {
+        "threshold": 0.7322811484336853,
+        "precision": 0.9252,
+        "recall": 0.8763,
+        "f1": 0.9,
+        "tp": 47177,
+        "fp": 3816,
+        "fn": 6662,
+        "n": 415416,
+        "n_predicted_positive": 50993
+      },
+      "test": {
+        "threshold": 0.7322811484336853,
+        "precision": 0.8916,
+        "recall": 0.868,
+        "f1": 0.8797,
+        "tp": 49320,
+        "fp": 5994,
+        "fn": 7500,
+        "n": 415416,
+        "n_predicted_positive": 55314
+      },
+      "test_f1": 0.8797,
+      "test_map_at_r": 0.8650631086295464,
+      "checkpoint_sha256": "ad5bf37f7a1f14a77897b3e262d9da14e14c29db3637a96c422f226b67eb0956"
+    },
+    {
+      "id": "bm25_noise00_seed15",
+      "seed": 15,
+      "gpu": "NVIDIA L4",
+      "manifest_sha256": "e4030a48219dea1541cb7aaa705bef88367f39043b1f43f7a0593f45ce79bf31",
+      "threshold": 0.7252643704414368,
+      "valid": {
+        "threshold": 0.7252643704414368,
+        "precision": 0.9367,
+        "recall": 0.8509,
+        "f1": 0.8918,
+        "tp": 45814,
+        "fp": 3097,
+        "fn": 8025,
+        "n": 415416,
+        "n_predicted_positive": 48911
+      },
+      "test": {
+        "threshold": 0.7252643704414368,
+        "precision": 0.9003,
+        "recall": 0.8661,
+        "f1": 0.8828,
+        "tp": 49209,
+        "fp": 5449,
+        "fn": 7611,
+        "n": 415416,
+        "n_predicted_positive": 54658
+      },
+      "test_f1": 0.8828,
+      "test_map_at_r": 0.8711985959269877,
+      "checkpoint_sha256": "630e2ac1fc66e9b31a38f429dad80bd2f7083891c715e1a5095b02fab8c1356a"
+    },
+    {
+      "id": "bm25_noise10_seed14",
+      "seed": 14,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "manifest_sha256": "9d26dfd9ae33f0e3dab2145cbb84ab1b2707d3149ae6f620bf80f314c66eb359",
+      "threshold": 0.6162500381469727,
+      "valid": {
+        "threshold": 0.6162500381469727,
+        "precision": 0.9085,
+        "recall": 0.8319,
+        "f1": 0.8685,
+        "tp": 44788,
+        "fp": 4511,
+        "fn": 9051,
+        "n": 415416,
+        "n_predicted_positive": 49299
+      },
+      "test": {
+        "threshold": 0.6162500381469727,
+        "precision": 0.9061,
+        "recall": 0.8492,
+        "f1": 0.8767,
+        "tp": 48251,
+        "fp": 4999,
+        "fn": 8569,
+        "n": 415416,
+        "n_predicted_positive": 53250
+      },
+      "test_f1": 0.8767,
+      "test_map_at_r": 0.8526511071403322,
+      "checkpoint_sha256": "89027accb02ee1febcdadfb4202f641b008f676f06db14639068d5d6b08c7177"
+    },
+    {
+      "id": "bm25_noise10_seed15",
+      "seed": 15,
+      "gpu": "NVIDIA L4",
+      "manifest_sha256": "03f1b66d09e433cf371d0c8d1b234aac883efe7d5f1e09b9b55ca53197607909",
+      "threshold": 0.6060110330581665,
+      "valid": {
+        "threshold": 0.6060110330581665,
+        "precision": 0.8915,
+        "recall": 0.8491,
+        "f1": 0.8698,
+        "tp": 45714,
+        "fp": 5564,
+        "fn": 8125,
+        "n": 415416,
+        "n_predicted_positive": 51278
+      },
+      "test": {
+        "threshold": 0.6060110330581665,
+        "precision": 0.8675,
+        "recall": 0.8483,
+        "f1": 0.8578,
+        "tp": 48203,
+        "fp": 7360,
+        "fn": 8617,
+        "n": 415416,
+        "n_predicted_positive": 55563
+      },
+      "test_f1": 0.8578,
+      "test_map_at_r": 0.8374688882744676,
+      "checkpoint_sha256": "b6b2f7696962dc952ab2952e765ed87df547bfaf52d09d405ed61c42fea397fb"
+    },
+    {
+      "id": "bm25_noise20_seed14",
+      "seed": 14,
+      "gpu": "Tesla T4",
+      "manifest_sha256": "336527fc468e90a9f5960b0b26847687355c81337cabad03fb1bf311f0188694",
+      "threshold": 0.4846389889717102,
+      "valid": {
+        "threshold": 0.4846389889717102,
+        "precision": 0.7992,
+        "recall": 0.7842,
+        "f1": 0.7916,
+        "tp": 42219,
+        "fp": 10608,
+        "fn": 11620,
+        "n": 415416,
+        "n_predicted_positive": 52827
+      },
+      "test": {
+        "threshold": 0.4846389889717102,
+        "precision": 0.8037,
+        "recall": 0.7948,
+        "f1": 0.7992,
+        "tp": 45163,
+        "fp": 11031,
+        "fn": 11657,
+        "n": 415416,
+        "n_predicted_positive": 56194
+      },
+      "test_f1": 0.7992,
+      "test_map_at_r": 0.7532788945149209,
+      "checkpoint_sha256": "4fb38566e69536dcb8945aeba1eb306b567a5bd283744f9fefa92c0bab6ed5df"
+    },
+    {
+      "id": "bm25_noise20_seed15",
+      "seed": 15,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "manifest_sha256": "8a3923825ecc32170ade742dba8d340c74bbb83bb6a05343ca96d3ebc92cf056",
+      "threshold": 0.455370157957077,
+      "valid": {
+        "threshold": 0.455370157957077,
+        "precision": 0.7946,
+        "recall": 0.7847,
+        "f1": 0.7896,
+        "tp": 42246,
+        "fp": 10919,
+        "fn": 11593,
+        "n": 415416,
+        "n_predicted_positive": 53165
+      },
+      "test": {
+        "threshold": 0.455370157957077,
+        "precision": 0.7957,
+        "recall": 0.8098,
+        "f1": 0.8027,
+        "tp": 46011,
+        "fp": 11810,
+        "fn": 10809,
+        "n": 415416,
+        "n_predicted_positive": 57821
+      },
+      "test_f1": 0.8027,
+      "test_map_at_r": 0.7557302014535338,
+      "checkpoint_sha256": "b27ee78eb67e35cff48ff86433ebee5e4177431b8e9a1d3d52a0f12873a76396"
+    },
+    {
+      "id": "bm25_noise40_seed14",
+      "seed": 14,
+      "gpu": "NVIDIA L4",
+      "manifest_sha256": "8125a0699c4cf1da40e012f9c238d15286fd1f8d38d3221aa88adac654a4680e",
+      "threshold": 0.37889301776885986,
+      "valid": {
+        "threshold": 0.37889301776885986,
+        "precision": 0.6756,
+        "recall": 0.679,
+        "f1": 0.6773,
+        "tp": 36556,
+        "fp": 17554,
+        "fn": 17283,
+        "n": 415416,
+        "n_predicted_positive": 54110
+      },
+      "test": {
+        "threshold": 0.37889301776885986,
+        "precision": 0.6841,
+        "recall": 0.6762,
+        "f1": 0.6801,
+        "tp": 38422,
+        "fp": 17742,
+        "fn": 18398,
+        "n": 415416,
+        "n_predicted_positive": 56164
+      },
+      "test_f1": 0.6801,
+      "test_map_at_r": 0.5900817317336475,
+      "checkpoint_sha256": "7bae438392aa5589cb66077357c23d58685de2f9575003eb18bc44f87290e1c5"
+    },
+    {
+      "id": "bm25_noise40_seed15",
+      "seed": 15,
+      "gpu": "NVIDIA L4",
+      "manifest_sha256": "474f20acd9963c9b88bd03bda45b0a95e2a549c434101d9ef9085163c07f0618",
+      "threshold": 0.35137754678726196,
+      "valid": {
+        "threshold": 0.35137754678726196,
+        "precision": 0.5427,
+        "recall": 0.6785,
+        "f1": 0.6031,
+        "tp": 36531,
+        "fp": 30782,
+        "fn": 17308,
+        "n": 415416,
+        "n_predicted_positive": 67313
+      },
+      "test": {
+        "threshold": 0.35137754678726196,
+        "precision": 0.5474,
+        "recall": 0.6905,
+        "f1": 0.6107,
+        "tp": 39234,
+        "fp": 32433,
+        "fn": 17586,
+        "n": 415416,
+        "n_predicted_positive": 71667
+      },
+      "test_f1": 0.6107,
+      "test_map_at_r": 0.46309743149356214,
+      "checkpoint_sha256": "d3b6197ab412f02ce256768e2ea49bdbcf93bdab5a427042cc6ab153d1082483"
+    },
+    {
+      "id": "java250_C1_seed14",
+      "seed": 14,
+      "gpu": "NVIDIA L4",
+      "manifest_sha256": "b5590ffe9ce8a4f21c7a2c94f0e51ad6cc052f0d664dc4f08a389dd139effa87",
+      "threshold": 0.4490449130535126,
+      "valid": {
+        "threshold": 0.4490449130535126,
+        "precision": 0.9215,
+        "recall": 0.9223,
+        "f1": 0.9219,
+        "tp": 9223,
+        "fp": 786,
+        "fn": 777,
+        "n": 20000,
+        "n_predicted_positive": 10009
+      },
+      "test": {
+        "threshold": 0.4490449130535126,
+        "precision": 0.9117,
+        "recall": 0.9295,
+        "f1": 0.9205,
+        "tp": 9295,
+        "fp": 900,
+        "fn": 705,
+        "n": 20000,
+        "n_predicted_positive": 10195
+      },
+      "test_f1": 0.9205,
+      "test_map_at_r": 0.9105982722208223,
+      "checkpoint_sha256": "94f791968eb0ea27f66cb2a7284c48817deeec6c01caf592a37a6d10b19310a3"
+    },
+    {
+      "id": "java250_C1_seed15",
+      "seed": 15,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "manifest_sha256": "156d9143eae54d41aaa325437bd3bd9bab98aabf3402e3a6a173b89a44a1308a",
+      "threshold": 0.4585060775279999,
+      "valid": {
+        "threshold": 0.4585060775279999,
+        "precision": 0.9306,
+        "recall": 0.9287,
+        "f1": 0.9296,
+        "tp": 9287,
+        "fp": 693,
+        "fn": 713,
+        "n": 20000,
+        "n_predicted_positive": 9980
+      },
+      "test": {
+        "threshold": 0.4585060775279999,
+        "precision": 0.9059,
+        "recall": 0.9344,
+        "f1": 0.9199,
+        "tp": 9344,
+        "fp": 971,
+        "fn": 656,
+        "n": 20000,
+        "n_predicted_positive": 10315
+      },
+      "test_f1": 0.9199,
+      "test_map_at_r": 0.9119055656477504,
+      "checkpoint_sha256": "74070f892f7d9f2273556eabf1d6f849cf3c522c351f8d090ae2242a6e9dec23"
+    },
+    {
+      "id": "java250_C2_seed14",
+      "seed": 14,
+      "gpu": "Tesla T4",
+      "manifest_sha256": "2fef1ff764aa8f0eb3ff0f6b6531710c5d607c3ca5bb2ef67a0821c16be315e1",
+      "threshold": 0.4730483889579773,
+      "valid": {
+        "threshold": 0.4730483889579773,
+        "precision": 0.9073,
+        "recall": 0.8766,
+        "f1": 0.8917,
+        "tp": 8766,
+        "fp": 896,
+        "fn": 1234,
+        "n": 20000,
+        "n_predicted_positive": 9662
+      },
+      "test": {
+        "threshold": 0.4730483889579773,
+        "precision": 0.9124,
+        "recall": 0.8796,
+        "f1": 0.8957,
+        "tp": 8796,
+        "fp": 845,
+        "fn": 1204,
+        "n": 20000,
+        "n_predicted_positive": 9641
+      },
+      "test_f1": 0.8957,
+      "test_map_at_r": 0.8830931761799505,
+      "checkpoint_sha256": "dda996d7ff2ca167bdbf925af4eb2d4fe047e6ecf7a6e6174c98017762f4690d"
+    },
+    {
+      "id": "java250_C2_seed15",
+      "seed": 15,
+      "gpu": "Tesla T4",
+      "manifest_sha256": "e4ce88f35c5b9d2ef7067f3da8c1217c59c68e3f80315cfb4247048ba0cc0058",
+      "threshold": 0.46311670541763306,
+      "valid": {
+        "threshold": 0.46311670541763306,
+        "precision": 0.8911,
+        "recall": 0.8737,
+        "f1": 0.8823,
+        "tp": 8737,
+        "fp": 1068,
+        "fn": 1263,
+        "n": 20000,
+        "n_predicted_positive": 9805
+      },
+      "test": {
+        "threshold": 0.46311670541763306,
+        "precision": 0.9083,
+        "recall": 0.8865,
+        "f1": 0.8973,
+        "tp": 8865,
+        "fp": 895,
+        "fn": 1135,
+        "n": 20000,
+        "n_predicted_positive": 9760
+      },
+      "test_f1": 0.8973,
+      "test_map_at_r": 0.8838576226331132,
+      "checkpoint_sha256": "a603ad18c1e5b5e626964464b9874223504996a52c9fbd0f0e8bc61d12526a91"
+    },
+    {
+      "id": "java250_C3_seed14",
+      "seed": 14,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "manifest_sha256": "29fe8fc4737cab00675c414ddb0f67c193b2ed4d3d34c034882163ae37fd4b00",
+      "threshold": 0.9999454617500305,
+      "valid": {
+        "threshold": 0.9999454617500305,
+        "precision": 0.5259,
+        "recall": 0.937,
+        "f1": 0.6737,
+        "tp": 9370,
+        "fp": 8447,
+        "fn": 630,
+        "n": 20000,
+        "n_predicted_positive": 17817
+      },
+      "test": {
+        "threshold": 0.9999454617500305,
+        "precision": 0.524,
+        "recall": 0.936,
+        "f1": 0.6719,
+        "tp": 9360,
+        "fp": 8502,
+        "fn": 640,
+        "n": 20000,
+        "n_predicted_positive": 17862
+      },
+      "test_f1": 0.6719,
+      "test_map_at_r": 0.4492930842651502,
+      "checkpoint_sha256": "aa856b3a4e3ec1b0dcc471a0eb187e9019be30686a888f3e5073285270c5e136"
+    },
+    {
+      "id": "java250_C3_seed15",
+      "seed": 15,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "manifest_sha256": "9201751f8282e54f6654d93b5a36a5adef7869181f65843d3e745689fe8d64c7",
+      "threshold": 0.9999935030937195,
+      "valid": {
+        "threshold": 0.9999935030937195,
+        "precision": 0.5484,
+        "recall": 0.8852,
+        "f1": 0.6772,
+        "tp": 8852,
+        "fp": 7290,
+        "fn": 1148,
+        "n": 20000,
+        "n_predicted_positive": 16142
+      },
+      "test": {
+        "threshold": 0.9999935030937195,
+        "precision": 0.5346,
+        "recall": 0.9057,
+        "f1": 0.6723,
+        "tp": 9057,
+        "fp": 7886,
+        "fn": 943,
+        "n": 20000,
+        "n_predicted_positive": 16943
+      },
+      "test_f1": 0.6723,
+      "test_map_at_r": 0.4942529339448993,
+      "checkpoint_sha256": "c20b4e2adbe2164454aced46c15963f80d15f88d3e83943db10e38a999041aad"
+    },
+    {
+      "id": "random_noise00_seed14",
+      "seed": 14,
+      "gpu": "Tesla T4",
+      "manifest_sha256": "97cc541eecd72db277ac4c50d84cedb718bfe1916d8670234aa21bc4d325a7f6",
+      "threshold": 0.7371442317962646,
+      "valid": {
+        "threshold": 0.7371442317962646,
+        "precision": 0.9255,
+        "recall": 0.8807,
+        "f1": 0.9026,
+        "tp": 47418,
+        "fp": 3816,
+        "fn": 6421,
+        "n": 415416,
+        "n_predicted_positive": 51234
+      },
+      "test": {
+        "threshold": 0.7371442317962646,
+        "precision": 0.9163,
+        "recall": 0.8736,
+        "f1": 0.8944,
+        "tp": 49637,
+        "fp": 4536,
+        "fn": 7183,
+        "n": 415416,
+        "n_predicted_positive": 54173
+      },
+      "test_f1": 0.8944,
+      "test_map_at_r": 0.8868620873552884,
+      "checkpoint_sha256": "afef89b07e32c0a7db7c753f42375ae0ac83f9fa0d131b1288b3e13ce1db2d25"
+    },
+    {
+      "id": "random_noise00_seed15",
+      "seed": 15,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "manifest_sha256": "d4d641caa5529655b74c461dd05eac70904739947016c01ca05527c1ab314a99",
+      "threshold": 0.6862607002258301,
+      "valid": {
+        "threshold": 0.6862607002258301,
+        "precision": 0.9116,
+        "recall": 0.9052,
+        "f1": 0.9084,
+        "tp": 48736,
+        "fp": 4725,
+        "fn": 5103,
+        "n": 415416,
+        "n_predicted_positive": 53461
+      },
+      "test": {
+        "threshold": 0.6862607002258301,
+        "precision": 0.8955,
+        "recall": 0.9,
+        "f1": 0.8977,
+        "tp": 51138,
+        "fp": 5968,
+        "fn": 5682,
+        "n": 415416,
+        "n_predicted_positive": 57106
+      },
+      "test_f1": 0.8977,
+      "test_map_at_r": 0.8889207940106506,
+      "checkpoint_sha256": "53ad80801f40d1e02268bf9b8062c48567c545adb297385439b58940ea0176df"
+    },
+    {
+      "id": "random_noise10_seed14",
+      "seed": 14,
+      "gpu": "Tesla T4",
+      "manifest_sha256": "bb062904d62e9c340babb6d19158779f2b9f15a253b4c4be5c87d08cf14e0426",
+      "threshold": 0.6122304797172546,
+      "valid": {
+        "threshold": 0.6122304797172546,
+        "precision": 0.9153,
+        "recall": 0.8518,
+        "f1": 0.8824,
+        "tp": 45858,
+        "fp": 4245,
+        "fn": 7981,
+        "n": 415416,
+        "n_predicted_positive": 50103
+      },
+      "test": {
+        "threshold": 0.6122304797172546,
+        "precision": 0.8992,
+        "recall": 0.8531,
+        "f1": 0.8755,
+        "tp": 48472,
+        "fp": 5433,
+        "fn": 8348,
+        "n": 415416,
+        "n_predicted_positive": 53905
+      },
+      "test_f1": 0.8755,
+      "test_map_at_r": 0.8567331300893583,
+      "checkpoint_sha256": "23094c784ed17ff65664c990e8011e709308697f5b99af627f6c330f37d0c103"
+    },
+    {
+      "id": "random_noise10_seed15",
+      "seed": 15,
+      "gpu": "NVIDIA L4",
+      "manifest_sha256": "329a2e2dfbec9c28060720d34cb8adbe41c941d1e865d828b3324c0cf782e81a",
+      "threshold": 0.6584239602088928,
+      "valid": {
+        "threshold": 0.6584239602088928,
+        "precision": 0.8923,
+        "recall": 0.8582,
+        "f1": 0.8749,
+        "tp": 46207,
+        "fp": 5578,
+        "fn": 7632,
+        "n": 415416,
+        "n_predicted_positive": 51785
+      },
+      "test": {
+        "threshold": 0.6584239602088928,
+        "precision": 0.8862,
+        "recall": 0.857,
+        "f1": 0.8714,
+        "tp": 48697,
+        "fp": 6254,
+        "fn": 8123,
+        "n": 415416,
+        "n_predicted_positive": 54951
+      },
+      "test_f1": 0.8714,
+      "test_map_at_r": 0.8450666111711034,
+      "checkpoint_sha256": "cdd8cdc49cc369b8742033fd95f729e7c15216d5c884b1479b6dcd8e64f15ca0"
+    },
+    {
+      "id": "random_noise20_seed14",
+      "seed": 14,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "manifest_sha256": "967d611788386069aeb8d837ac382917b79ecf647254facfbb3e513dc64a6dfb",
+      "threshold": 0.4721680283546448,
+      "valid": {
+        "threshold": 0.4721680283546448,
+        "precision": 0.822,
+        "recall": 0.8135,
+        "f1": 0.8177,
+        "tp": 43797,
+        "fp": 9485,
+        "fn": 10042,
+        "n": 415416,
+        "n_predicted_positive": 53282
+      },
+      "test": {
+        "threshold": 0.4721680283546448,
+        "precision": 0.8069,
+        "recall": 0.7925,
+        "f1": 0.7997,
+        "tp": 45031,
+        "fp": 10775,
+        "fn": 11789,
+        "n": 415416,
+        "n_predicted_positive": 55806
+      },
+      "test_f1": 0.7997,
+      "test_map_at_r": 0.7469291115684105,
+      "checkpoint_sha256": "b84fe26e5f8a251bfdd80d49023c6f06ae2a50d03dd97e6793fa120137c244ac"
+    },
+    {
+      "id": "random_noise20_seed15",
+      "seed": 15,
+      "gpu": "NVIDIA L4",
+      "manifest_sha256": "d733b091dd44f63b78d21480d87a2ea46d3f36698275f656d37fee7cc1a7aaa6",
+      "threshold": 0.4839678108692169,
+      "valid": {
+        "threshold": 0.4839678108692169,
+        "precision": 0.7571,
+        "recall": 0.7665,
+        "f1": 0.7618,
+        "tp": 41268,
+        "fp": 13238,
+        "fn": 12571,
+        "n": 415416,
+        "n_predicted_positive": 54506
+      },
+      "test": {
+        "threshold": 0.4839678108692169,
+        "precision": 0.772,
+        "recall": 0.7701,
+        "f1": 0.771,
+        "tp": 43755,
+        "fp": 12921,
+        "fn": 13065,
+        "n": 415416,
+        "n_predicted_positive": 56676
+      },
+      "test_f1": 0.771,
+      "test_map_at_r": 0.7126568817572053,
+      "checkpoint_sha256": "b39edaa3c514d26497ee69dbf9f390ff3f30e8ddce3a311edbc60b5c407efef1"
+    },
+    {
+      "id": "random_noise40_seed14",
+      "seed": 14,
+      "gpu": "Tesla T4",
+      "manifest_sha256": "9b83e64d52b065e83e94d00137f4a2655ef04011d6a7dbbe0e4b1d0f514bf271",
+      "threshold": 0.3805829882621765,
+      "valid": {
+        "threshold": 0.3805829882621765,
+        "precision": 0.6479,
+        "recall": 0.6928,
+        "f1": 0.6696,
+        "tp": 37298,
+        "fp": 20272,
+        "fn": 16541,
+        "n": 415416,
+        "n_predicted_positive": 57570
+      },
+      "test": {
+        "threshold": 0.3805829882621765,
+        "precision": 0.6679,
+        "recall": 0.6889,
+        "f1": 0.6782,
+        "tp": 39145,
+        "fp": 19466,
+        "fn": 17675,
+        "n": 415416,
+        "n_predicted_positive": 58611
+      },
+      "test_f1": 0.6782,
+      "test_map_at_r": 0.5723568985953118,
+      "checkpoint_sha256": "a7121463e453cdfcec785b5af482e55b1326643846ccece44d1a543a4f1dbe0b"
+    },
+    {
+      "id": "random_noise40_seed15",
+      "seed": 15,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "manifest_sha256": "9f5527be83c00ad749007d41ea9675121e1285ca31ef8c768171398607cfa38c",
+      "threshold": 0.36382925510406494,
+      "valid": {
+        "threshold": 0.36382925510406494,
+        "precision": 0.6312,
+        "recall": 0.6778,
+        "f1": 0.6537,
+        "tp": 36494,
+        "fp": 21324,
+        "fn": 17345,
+        "n": 415416,
+        "n_predicted_positive": 57818
+      },
+      "test": {
+        "threshold": 0.36382925510406494,
+        "precision": 0.6463,
+        "recall": 0.6776,
+        "f1": 0.6616,
+        "tp": 38504,
+        "fp": 21076,
+        "fn": 18316,
+        "n": 415416,
+        "n_predicted_positive": 59580
+      },
+      "test_f1": 0.6616,
+      "test_map_at_r": 0.5665759779233499,
+      "checkpoint_sha256": "9cca165f3b4d0cff12084897f5e7170ae690e74b97b62dc068f7c83b202f1b4c"
+    },
+    {
+      "id": "semantic_noise00_seed14",
+      "seed": 14,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "manifest_sha256": "f9d98bcc000c6937b05177084f3bd1eeeb78699c7ac80ad3d20534754b2e52b3",
+      "threshold": 0.7195559740066528,
+      "valid": {
+        "threshold": 0.7195559740066528,
+        "precision": 0.9537,
+        "recall": 0.8689,
+        "f1": 0.9093,
+        "tp": 46782,
+        "fp": 2273,
+        "fn": 7057,
+        "n": 415416,
+        "n_predicted_positive": 49055
+      },
+      "test": {
+        "threshold": 0.7195559740066528,
+        "precision": 0.926,
+        "recall": 0.8803,
+        "f1": 0.9026,
+        "tp": 50021,
+        "fp": 4000,
+        "fn": 6799,
+        "n": 415416,
+        "n_predicted_positive": 54021
+      },
+      "test_f1": 0.9026,
+      "test_map_at_r": 0.8886822506642557,
+      "checkpoint_sha256": "c348a59cc7343061fc4a78b51d461b979885ab648e7a32130cc1db8fd44c4c7f"
+    },
+    {
+      "id": "semantic_noise00_seed15",
+      "seed": 15,
+      "gpu": "NVIDIA L4",
+      "manifest_sha256": "d5c2ba4d5704a87c7f1bfe104cd13006699942d12e98ce543bb73d8e4ce01c90",
+      "threshold": 0.7886621952056885,
+      "valid": {
+        "threshold": 0.7886621952056885,
+        "precision": 0.9549,
+        "recall": 0.8523,
+        "f1": 0.9007,
+        "tp": 45886,
+        "fp": 2169,
+        "fn": 7953,
+        "n": 415416,
+        "n_predicted_positive": 48055
+      },
+      "test": {
+        "threshold": 0.7886621952056885,
+        "precision": 0.952,
+        "recall": 0.8536,
+        "f1": 0.9001,
+        "tp": 48499,
+        "fp": 2443,
+        "fn": 8321,
+        "n": 415416,
+        "n_predicted_positive": 50942
+      },
+      "test_f1": 0.9001,
+      "test_map_at_r": 0.8753302388376315,
+      "checkpoint_sha256": "c68f5aef5467ca99d2da22132fcffaf473e83c0aeab94d06ec8641942ae78296"
+    },
+    {
+      "id": "semantic_noise10_seed14",
+      "seed": 14,
+      "gpu": "Tesla T4",
+      "manifest_sha256": "ac72c2b8c85feefb003f9ede8590d8fc6cf3b8d3da4e00249a44469e3d1c0328",
+      "threshold": 0.668843150138855,
+      "valid": {
+        "threshold": 0.668843150138855,
+        "precision": 0.8932,
+        "recall": 0.8711,
+        "f1": 0.882,
+        "tp": 46899,
+        "fp": 5610,
+        "fn": 6940,
+        "n": 415416,
+        "n_predicted_positive": 52509
+      },
+      "test": {
+        "threshold": 0.668843150138855,
+        "precision": 0.8873,
+        "recall": 0.8592,
+        "f1": 0.873,
+        "tp": 48817,
+        "fp": 6201,
+        "fn": 8003,
+        "n": 415416,
+        "n_predicted_positive": 55018
+      },
+      "test_f1": 0.873,
+      "test_map_at_r": 0.851136139887237,
+      "checkpoint_sha256": "df56224a5fe7f7693a020ae3052c4fc9369cdb14761ff85a917433630fcd12a8"
+    },
+    {
+      "id": "semantic_noise10_seed15",
+      "seed": 15,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "manifest_sha256": "0ae694da2b3864a128b6540d165a695bbe643d5212e6f63e19ce97ecab47d159",
+      "threshold": 0.6684055924415588,
+      "valid": {
+        "threshold": 0.6684055924415588,
+        "precision": 0.9198,
+        "recall": 0.8447,
+        "f1": 0.8807,
+        "tp": 45476,
+        "fp": 3963,
+        "fn": 8363,
+        "n": 415416,
+        "n_predicted_positive": 49439
+      },
+      "test": {
+        "threshold": 0.6684055924415588,
+        "precision": 0.9032,
+        "recall": 0.8473,
+        "f1": 0.8744,
+        "tp": 48144,
+        "fp": 5161,
+        "fn": 8676,
+        "n": 415416,
+        "n_predicted_positive": 53305
+      },
+      "test_f1": 0.8744,
+      "test_map_at_r": 0.8547495113494232,
+      "checkpoint_sha256": "9832cc41069b0622e96e5dbe66805ea3b978350feca35d594cc7a88954bbba5f"
+    },
+    {
+      "id": "semantic_noise20_seed14",
+      "seed": 14,
+      "gpu": "NVIDIA L4",
+      "manifest_sha256": "8b495287e9a463682879dbed7419831e2060f225a7cfe20aae967946d7dda12b",
+      "threshold": 0.47313839197158813,
+      "valid": {
+        "threshold": 0.47313839197158813,
+        "precision": 0.8139,
+        "recall": 0.8281,
+        "f1": 0.821,
+        "tp": 44585,
+        "fp": 10192,
+        "fn": 9254,
+        "n": 415416,
+        "n_predicted_positive": 54777
+      },
+      "test": {
+        "threshold": 0.47313839197158813,
+        "precision": 0.8245,
+        "recall": 0.8315,
+        "f1": 0.828,
+        "tp": 47243,
+        "fp": 10056,
+        "fn": 9577,
+        "n": 415416,
+        "n_predicted_positive": 57299
+      },
+      "test_f1": 0.828,
+      "test_map_at_r": 0.7901902614399839,
+      "checkpoint_sha256": "4b11cdf65450908b1e0ba8b59ca3379264e2e2f40a794aa30a8d752874fcb3ee"
+    },
+    {
+      "id": "semantic_noise20_seed15",
+      "seed": 15,
+      "gpu": "NVIDIA L4",
+      "manifest_sha256": "44ceacefb80402f531fe0f916712161f39f09108b3aaec7cef0a4720578409c7",
+      "threshold": 0.5116177201271057,
+      "valid": {
+        "threshold": 0.5116177201271057,
+        "precision": 0.8364,
+        "recall": 0.816,
+        "f1": 0.8261,
+        "tp": 43933,
+        "fp": 8593,
+        "fn": 9906,
+        "n": 415416,
+        "n_predicted_positive": 52526
+      },
+      "test": {
+        "threshold": 0.5116177201271057,
+        "precision": 0.8313,
+        "recall": 0.8103,
+        "f1": 0.8207,
+        "tp": 46044,
+        "fp": 9347,
+        "fn": 10776,
+        "n": 415416,
+        "n_predicted_positive": 55391
+      },
+      "test_f1": 0.8207,
+      "test_map_at_r": 0.7795612800257887,
+      "checkpoint_sha256": "b57d209ae720713a42c694a09d9a3840dbb7325e2cd5a5c34953dfdf4fc4cf05"
+    },
+    {
+      "id": "semantic_noise40_seed14",
+      "seed": 14,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "manifest_sha256": "f9dba5a077c08f0785174154c99643c1cf99d5bef429b97cc1fa2510e9f11a7f",
+      "threshold": 0.38432443141937256,
+      "valid": {
+        "threshold": 0.38432443141937256,
+        "precision": 0.6437,
+        "recall": 0.7299,
+        "f1": 0.6841,
+        "tp": 39296,
+        "fp": 21749,
+        "fn": 14543,
+        "n": 415416,
+        "n_predicted_positive": 61045
+      },
+      "test": {
+        "threshold": 0.38432443141937256,
+        "precision": 0.6546,
+        "recall": 0.7096,
+        "f1": 0.681,
+        "tp": 40319,
+        "fp": 21270,
+        "fn": 16501,
+        "n": 415416,
+        "n_predicted_positive": 61589
+      },
+      "test_f1": 0.681,
+      "test_map_at_r": 0.570840230427813,
+      "checkpoint_sha256": "c8f71ccf0564da210d66d392280551115c7287749456dee95193b921f6a28d8e"
+    },
+    {
+      "id": "semantic_noise40_seed15",
+      "seed": 15,
+      "gpu": "NVIDIA L4",
+      "manifest_sha256": "88e46a704ce6e79e70f642957d0b800f4f1fb0b42601635b9c3eaa369d3ae20b",
+      "threshold": 0.3827744722366333,
+      "valid": {
+        "threshold": 0.3827744722366333,
+        "precision": 0.6575,
+        "recall": 0.7212,
+        "f1": 0.6878,
+        "tp": 38826,
+        "fp": 20226,
+        "fn": 15013,
+        "n": 415416,
+        "n_predicted_positive": 59052
+      },
+      "test": {
+        "threshold": 0.3827744722366333,
+        "precision": 0.6721,
+        "recall": 0.717,
+        "f1": 0.6938,
+        "tp": 40739,
+        "fp": 19880,
+        "fn": 16081,
+        "n": 415416,
+        "n_predicted_positive": 60619
+      },
+      "test_f1": 0.6938,
+      "test_map_at_r": 0.5842786376648321,
+      "checkpoint_sha256": "4c16387d5bb11a4523e6f61ca588e450d675e01112bb7266d813d0fe3097ca47"
+    }
+  ],
+  "semantic_meaning_filter_replacement": {
+    "id": "semantic_c1filter_seed13",
+    "seed": 13,
+    "manifest_sha256": "ec0969d448f905887849d17bed567b3c115817a8ba17cdba79e474319d06cec0",
+    "threshold": 0.698601484298706,
+    "valid": {
+      "threshold": 0.698601484298706,
+      "precision": 0.8859,
+      "recall": 0.8348,
+      "f1": 0.8596,
+      "tp": 44943,
+      "fp": 5788,
+      "fn": 8896,
+      "n": 415416,
+      "n_predicted_positive": 50731
+    },
+    "test": {
+      "threshold": 0.698601484298706,
+      "precision": 0.8801,
+      "recall": 0.8372,
+      "f1": 0.8581,
+      "tp": 47569,
+      "fp": 6478,
+      "fn": 9251,
+      "n": 415416,
+      "n_predicted_positive": 54047
+    },
+    "test_f1": 0.8581,
+    "test_map_at_r": 0.8381642305216364,
+    "checkpoint_sha256": "148248a41692ac95c54d71ab899da8e4357eed8af448e743294eec4d96e88647"
+  }
+}

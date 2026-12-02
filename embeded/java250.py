@@ -398,21 +398,21 @@ def verify_mining(inputs):
     return protocol
 
 
-def evaluate(condition, out):
+def evaluate(condition, out, *, seed=SEED):
     from . import evaluate as EV
     from .data.prepare_data import load_fragments, load_pairs
     from .train import set_seed
-    set_seed(SEED)
+    set_seed(seed)
     frags = load_fragments()
     split_pairs = {s: load_pairs(s) for s in ('valid', 'test')}
     ids = sorted({i for rows in split_pairs.values() for a, b, _ in rows for i in (a, b)})
-    embed, _, note = EV.default_embed_fn(condition, SEED, device='cuda')
+    embed, _, note = EV.default_embed_fn(condition, seed, device='cuda')
     vectors = np.asarray(embed([frags[i] for i in ids]), dtype=np.float32)
     lookup = dict(zip(ids, vectors))
     scores = {s: EV.pair_cosines(lookup, rows).astype(np.float32) for s, rows in split_pairs.items()}
     labels = {s: np.array([y for _, _, y in rows], dtype=np.int8) for s, rows in split_pairs.items()}
     threshold = select_threshold(scores['valid'], labels['valid'])
-    result = {'experiment': VERSION, 'condition': condition, 'seed': SEED, 'model': note,
+    result = {'experiment': VERSION, 'condition': condition, 'seed': seed, 'model': note,
         'threshold': threshold, 'threshold_policy': 'tie-safe max-F1 on validation only',
         'valid': EV.precision_recall_f1(scores['valid'], labels['valid'], threshold),
         'test': EV.precision_recall_f1(scores['test'], labels['test'], threshold),
@@ -425,11 +425,11 @@ def evaluate(condition, out):
     return result
 
 
-def train_one(inputs, base_assets, condition):
+def train_one(inputs, base_assets, condition, *, seed=SEED):
     import torch
     from . import settings as S, train as TR
     from demo.prepare_compare import BASE, BASE_REVISION, BASE_FILES
-    if condition not in NAMES or not torch.cuda.is_available():
+    if condition not in NAMES or seed not in (13, 14, 15) or not torch.cuda.is_available():
         raise ValueError('Unapproved condition or CUDA unavailable')
     for name, expected in RECIPE.items():
         if getattr(S, name) != expected:
@@ -443,13 +443,13 @@ def train_one(inputs, base_assets, condition):
         if digest(base_assets/'base'/n) != manifest['sha256']['base/'+n]:
             raise ValueError('Base file hash mismatch')
     S.ARTIFACTS, S.VERSION, S.MODEL_ID = inputs, VERSION, str(base_assets/'base')
-    S.SEEDS = (13,)  # authorization metadata only; no seed-14/15 runs.
-    out = TR.run_dir(condition, SEED)
+    S.SEEDS = (seed,)
+    out = TR.run_dir(condition, seed)
     if out.exists():
         raise ValueError('Run exists; refuse overwrite or weight-only continuation')
-    TR.train(condition, SEED, device='cuda')
+    TR.train(condition, seed, device='cuda')
     gc.collect(); torch.cuda.empty_cache()
-    result = evaluate(condition, out)
+    result = evaluate(condition, out, seed=seed)
     print('JAVA250_RESULT ' + json.dumps({'condition': condition, 'test_f1': result['test_f1']}), flush=True)
     return out, result
 
