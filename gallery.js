@@ -12,18 +12,20 @@ const figures = [
   make("paper-java","Java250 · manuscript layout",paper,"Paper layout of the four native Java250 projections.",4,4),
   make("common-original_1","Original C0–C6 on common s′",common,shared,7,7),
   make("common-labelled_1","Labelled-only models on common s′",common,shared,3,3),
-  ...[["contamination",2,12,7,"Contamination"],["sweep",4,27,7,"Filter sweep"],["java250",1,4,7,"Java250 on common s′"]].flatMap(([id,n,total,per,title]) => Array.from({length:n},(_,i)=>make("common-"+id+"_"+(i+1),title+(n>1?" · board "+(i+1):""),common,"Archived layout for the common s′ probe.",0,Math.min(per,total-per*i)))),
+  ...[["contamination",2,12,7,"Contamination"],["sweep",4,27,7,"Filter sweep"],["java250",1,4,7,"Java250 on common s′"]].flatMap(([id,n,total,per,title]) => Array.from({length:n},(_,i)=>{
+    const panels=Math.min(per,total-per*i);
+    return make("common-"+id+"_"+(i+1),title+(n>1?" · board "+(i+1):""),common,shared,panels,panels);
+  })),
   make("early-original_1","Original C0–C6 on the earlier probe",early,earlierBcb,7,7),
   make("early-labelled_1","Labelled-only on the earlier probe",early,earlierBcb,3,3),
-  make("early-contamination_1","Contamination on the earlier probe · board 1",early,earlierBcb+" This board also retains unfinished slots.",6,9),
-  make("early-contamination_2","Contamination on the earlier probe · board 2",early,earlierBcb,0,3),
-  ...[1,2,3].map(n=>make("early-sweep_"+n,"Filter sweep on the earlier probe · board "+n,early,earlierBcb,0,9)),
-  make("early-java250_1","Earlier Java250 probe layout",early,"The later native Java250 comparison contains the completed projections.",0,4)
+  make("early-contamination_1","Contamination on the earlier probe · board 1",early,earlierBcb,9,9),
+  make("early-contamination_2","Contamination on the earlier probe · board 2",early,earlierBcb,3,3),
+  ...[1,2,3].map(n=>make("early-sweep_"+n,"Filter sweep on the earlier probe · board "+n,early,earlierBcb,9,9)),
+  make("early-java250_1","Java250 on the earlier probe",early,"128 Java programs from eight problems. Stars mark test problem identities.",4,4)
 ];
 const grid = document.querySelector("#figure-grid");
 const count = document.querySelector("#count");
 const search = document.querySelector("input[type=search]");
-const pending = document.querySelector("#include-pending");
 const dialog = document.querySelector("#viewer");
 const tabs = [...document.querySelectorAll("[data-group]")];
 let selected="all";
@@ -58,7 +60,7 @@ function openFigure(f) {
 }
 function render() {
   const terms=search.value.trim().toLowerCase().split(/\s+/);
-  const visible=figures.filter(f=>(selected==="all"||f.group===selected)&&(pending.checked||f.completed)
+  const visible=figures.filter(f=>(selected==="all"||f.group===selected)
     &&terms.every(t=>(f.title+" "+f.group+" "+f.detail).toLowerCase().includes(t)));
   count.textContent=visible.length+" "+(visible.length===1?"board":"boards");
   grid.replaceChildren();
@@ -71,8 +73,7 @@ function render() {
     img.alt=f.title+" UMAP board"; img.src=imagePath(f); img.loading="lazy"; img.decoding="async";
     thumb.append(img);
     const body=el("div",null,"card-body"), meta=el("div",null,"card-meta"), actions=el("div",null,"card-links");
-    const label=f.completed===f.total?f.total+" panels":f.completed?f.completed+"/"+f.total+" complete":"Layout only";
-    meta.append(el("span",f.group),el("span",label));
+    meta.append(el("span",f.group),el("span",f.total+" panels"));
     links(actions,f);
     body.append(meta,el("h3",f.title),el("p",f.detail),actions);
     card.append(thumb,body);
@@ -85,7 +86,6 @@ for(const button of tabs) button.addEventListener("click",()=>{
   render();
 });
 search.addEventListener("input",render);
-pending.addEventListener("change",render);
 document.querySelector("#hero-open").addEventListener("click",()=>openFigure(figures[0]));
 dialog.addEventListener("click",event=>{
   if(event.target!==dialog) return;
