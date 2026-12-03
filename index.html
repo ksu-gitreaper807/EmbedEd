@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore the EmbedEd project's published and exploratory UMAP projections for Java code clone detection.">
+<title>UMAP Atlas · EmbedEd</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="gallery.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap top-inner"><a class="brand" href="./"><span aria-hidden="true" class="logo"><i></i><i></i><i></i><i></i></span>EmbedEd <span class="brand-sub">Research archive</span></a><nav aria-label="Page sections"><a href="#gallery">Gallery</a><a href="#reading">How to read</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap hero-layout">
+<div><p class="kicker">JAVA CLONE DETECTION / EMBEDDING PROJECTIONS</p><h1>UMAP<span>Atlas</span></h1><p class="lede">Explore how EmbedEd’s models arrange the same code in embedding space, from the original BigCloneBench study to the Java250 comparisons.</p><a class="primary" href="#gallery">Explore the gallery</a></div>
+<figure class="hero-figure"><button type="button" class="hero-art" id="hero-open" aria-label="Enlarge the historical s-prime UMAP"><img src="figures/historical.png" alt="Seven panels of the original s-prime UMAP with points coloured by Java functionality" fetchpriority="high"></button><figcaption><strong>Historical s′ reference</strong><span>GraphCodeBERT · C0–C6</span></figcaption></figure>
+</div></section>
+<section id="gallery" class="gallery wrap">
+<div class="section-top"><div><p class="kicker">FIGURE COLLECTION</p><h2>Explore the projections</h2></div><p>Open any board to inspect the original image. PDF downloads are available where the project saved them.</p></div>
+<div class="filters"><div class="tabs" role="group" aria-label="Figure collection">
+<button type="button" aria-pressed="true" data-group="all">All</button>
+<button type="button" aria-pressed="false" data-group="Paper">Paper figures</button>
+<button type="button" aria-pressed="false" data-group="Common probe">Common s′ probe</button>
+<button type="button" aria-pressed="false" data-group="Earlier probe">Earlier probe</button>
+</div><label class="search"><span class="sr-only">Find a figure</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="search" placeholder="Find a figure"></label></div>
+<div class="gallery-meta"><p id="count" role="status"></p><label class="unfinished"><input type="checkbox" id="include-pending"> Include empty archived layouts</label></div>
+<div class="grid" id="figure-grid"></div>
+<noscript><p>Turn on JavaScript to browse and filter the gallery. <a href="figures/historical.png">Open the original UMAP figure</a>.</p></noscript>
+</section>
+<section id="reading" class="reading"><div class="wrap reading-layout"><div><p class="kicker">READING THE FIGURES</p><h2>What a point represents</h2></div><div><p><strong>One dot is one piece of Java code.</strong> Colours identify functionality, positive-anchor neighbourhoods, or programming problems depending on the probe. Stars mark the held-out groups specified in the figure.</p><p><strong>Each panel is fitted independently.</strong> Compare local groupings within a panel. Use the recorded evaluation metrics to judge how well the models detect clones.</p></div></div></section>
+</main>
+<footer class="wrap footer"><span>EmbedEd · UMAP Atlas</span><a href="https://github.com/ksu-gitreaper807/EmbedEd" rel="noreferrer">Project repository</a></footer>
+<dialog id="viewer" aria-labelledby="viewer-title"><div class="viewer-top"><div><p id="viewer-kind" class="kicker"></p><h2 id="viewer-title"></h2></div><form method="dialog"><button class="close" type="submit" aria-label="Close image viewer" autofocus>×</button></form></div><div class="viewer-controls"><p id="viewer-detail"></p><div id="viewer-actions"></div></div><div class="viewer-art"><img id="viewer-image" alt=""></div></dialog>
+</body>
+</html>
